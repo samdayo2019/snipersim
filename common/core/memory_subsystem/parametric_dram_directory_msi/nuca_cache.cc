@@ -83,6 +83,7 @@ boost::tuple<SubsecondTime, HitWhere::where_t>
 NucaCache::write(IntPtr address, Byte* data_buf, bool& eviction, IntPtr& evict_address, Byte* evict_buf, SubsecondTime now, bool count, bool is_metadata)
 {
    HitWhere::where_t hit_where = HitWhere::MISS;
+   eviction = false;   // the hit path below never sets it
 
    PrL1CacheBlockInfo* block_info = (PrL1CacheBlockInfo*)m_cache->peekSingleLine(address);
    SubsecondTime latency = m_tags_access_time.getLatency();
@@ -102,6 +103,9 @@ NucaCache::write(IntPtr address, Byte* data_buf, bool& eviction, IntPtr& evict_a
       m_cache->insertSingleLine(address, data_buf,
          &eviction, &evict_address, &evict_block_info, evict_buf,
          now + latency);
+      // insertSingleLine leaves the new line INVALID, so LRU would pick it as the next victim
+      // and drop its data unwritten. Mark it valid: dirty for an L2 writeback (count), clean for a DRAM fill.
+      m_cache->peekSingleLine(address)->setCState(count ? CacheState::MODIFIED : CacheState::SHARED);
 
       if (eviction)
       {
