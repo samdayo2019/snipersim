@@ -1,0 +1,3 @@
+[submodule "repos/memory3d"]
+	path = repos/memory3d
+	url = git@github.com:patrickmcewen/memory3d.git
