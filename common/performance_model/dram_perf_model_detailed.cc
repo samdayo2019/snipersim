@@ -37,6 +37,14 @@
 // Requires DEBUG_DRAM_CSV to be set in debug_config.h
 // #define ENABLE_DRAM_LATENCY_CSV
 
+// Config timings are in ns but may be fractional (e.g. 3D-stacked memories
+// modeled by memory3d have sub-ns tRP/tCCD); keep picosecond resolution
+// instead of truncating to whole nanoseconds.
+static SubsecondTime nsToTime(double ns)
+{
+   return SubsecondTime::PS() * static_cast<uint64_t>(ns * 1000. + 0.5);
+}
+
 //=============================================================================
 // Constructor
 //=============================================================================
@@ -64,18 +72,22 @@ DramPerfModelDetailed::DramPerfModelDetailed(core_id_t core_id, UInt32 cache_blo
    , m_dram_page_size      (Sim()->getCfg()->getInt("perf_model/dram/ddr/dram_page_size"))
    , m_dram_page_size_log2 (floorLog2(m_dram_page_size))
    // Bandwidth: MT/s * bits/transfer / 1000 = bits/ns
-   , m_bus_bandwidth       (m_dram_speed * m_data_bus_width / 1000)
+   , m_bus_bandwidth       (float(m_dram_speed) * m_data_bus_width / 1000)
    // Timing parameters (all in nanoseconds, converted to SubsecondTime)
-   , m_bank_keep_open      (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/bank_keep_open")))
-   , m_bank_open_delay     (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/bank_open_delay")))
-   , m_bank_close_delay    (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/bank_close_delay")))
-   , m_dram_access_cost    (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/access_cost")))
-   , m_intercommand_delay  (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/intercommand_delay")))
-   , m_intercommand_delay_short(SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/intercommand_delay_short")))
-   , m_intercommand_delay_long(SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/intercommand_delay_long")))
-   , m_controller_delay    (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/controller_delay")))
-   , m_refresh_interval    (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/refresh_interval")))
-   , m_refresh_length      (SubsecondTime::NS() * static_cast<uint64_t>(Sim()->getCfg()->getFloat("perf_model/dram/ddr/refresh_length")))
+   , m_bank_keep_open      (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/bank_keep_open")))
+   , m_bank_open_delay     (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/bank_open_delay")))
+   , m_bank_close_delay    (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/bank_close_delay")))
+   , m_dram_access_cost    (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/access_cost")))
+   // Optional: column write cost. Defaults to access_cost (read/write symmetric, as before).
+   , m_dram_write_access_cost(Sim()->getCfg()->hasKey("perf_model/dram/ddr/write_access_cost")
+                              ? nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/write_access_cost"))
+                              : m_dram_access_cost)
+   , m_intercommand_delay  (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/intercommand_delay")))
+   , m_intercommand_delay_short(nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/intercommand_delay_short")))
+   , m_intercommand_delay_long(nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/intercommand_delay_long")))
+   , m_controller_delay    (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/controller_delay")))
+   , m_refresh_interval    (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/refresh_interval")))
+   , m_refresh_length      (nsToTime(Sim()->getCfg()->getFloat("perf_model/dram/ddr/refresh_length")))
    , m_localdram_size      (Sim()->getCfg()->getInt("perf_model/dram/localdram_size"))
    // Bank state array
    , m_banks               (m_total_banks)
@@ -737,7 +749,6 @@ SubsecondTime DramPerfModelDetailed::getAccessLatency(SubsecondTime pkt_time, UI
                                                        DramCntlrInterface::access_t access_type,
                                                        ShmemPerf *perf, bool is_metadata)
 {
-   (void)access_type; // Currently unused - could be used for read/write differentiation
 
    // Parse address into DRAM components using the configured mapping
    DramAddress addr = m_address_mapping->parse(address);
@@ -893,9 +904,11 @@ SubsecondTime DramPerfModelDetailed::getAccessLatency(SubsecondTime pkt_time, UI
    // Check if this is a new "future" request or one that falls within recorded history
    if (t_now > bank_info.max_time)
    {
-      // Request is in the future - update max time
+      // Request is in the future - update max time. Keep the bank's open row:
+      // the row-hit check below must compare against the row that is actually
+      // open (the miss path opens addr.page). Overwriting it here made every
+      // in-order request a row hit, hiding tRCD/tRP.
       bank_info.max_time = t_now;
-      bank_info.open_page = addr.page;
    }
    else
    {
@@ -1117,7 +1130,9 @@ SubsecondTime DramPerfModelDetailed::getAccessLatency(SubsecondTime pkt_time, UI
 
       // Update row buffer state
       bank_info.open_page_type = is_metadata ? page_type::METADATA : page_type::NOT_METADATA;
-      bank_info.open_page = open_row_policy ? addr.page : 0;
+      // Closed-row policy leaves no row open (-1), so no later request can hit
+      // (previously row 0, which made page-0 requests hit).
+      bank_info.open_page = open_row_policy ? addr.page : static_cast<UInt64>(-1);
       bank_info.open_time = t_now;
       
       // Start tracking the new row - mark first column access
@@ -1156,7 +1171,7 @@ SubsecondTime DramPerfModelDetailed::getAccessLatency(SubsecondTime pkt_time, UI
       : SubsecondTime::Zero();
 
    //--- Stage 7: Column Access (CAS) ---
-   t_now += m_dram_access_cost;
+   t_now += (access_type == DramCntlrInterface::WRITE) ? m_dram_write_access_cost : m_dram_access_cost;
    perf->updateTime(t_now, ShmemPerf::DRAM_DEVICE);
 
    // Update bank availability
@@ -1188,7 +1203,8 @@ SubsecondTime DramPerfModelDetailed::getAccessLatency(SubsecondTime pkt_time, UI
 
    // Track queue depth at access time (approximated by queue delay)
    // Queue delay gives us an estimate of how backed up the queue was
-   UInt64 approx_queue_depth = ddr_queue_delay.getNS() / ddr_processing_time.getNS();
+   UInt64 approx_queue_depth = ddr_processing_time.getPS()
+      ? ddr_queue_delay.getPS() / ddr_processing_time.getPS() : 0;
    if (is_metadata) {
       m_total_queue_depth_at_access_metadata += approx_queue_depth;
    } else {

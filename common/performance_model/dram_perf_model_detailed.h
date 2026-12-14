@@ -52,6 +52,7 @@ class DramPerfModelDetailed : public DramPerfModel
       const SubsecondTime m_bank_open_delay;
       const SubsecondTime m_bank_close_delay;
       const SubsecondTime m_dram_access_cost;
+      const SubsecondTime m_dram_write_access_cost;  // optional perf_model/dram/ddr/write_access_cost
       const SubsecondTime m_intercommand_delay;
       const SubsecondTime m_intercommand_delay_short;
       const SubsecondTime m_intercommand_delay_long;
