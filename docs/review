@@ -1,0 +1,70 @@
+Review
+======
+One change at a time, measured. Read docs/style and docs/prose first.
+
+ONE ITERATION
+
+ 1. Take the step marked NOW in docs/plan, and its reports/ file.
+ 2. Read the code the change touches. Never paraphrase it from memory.
+ 3. Write the design: what changes, what it does, and the expected effect on the reference
+    readings in AGENTS.md (which statistic, which way, how much), with the reasoning. The owner
+    sees it before any code changes.
+ 4. Ask a second model to review the design before building it. Give it the code, not the
+    conclusion.
+ 5. Make one change. One a run, so the measurement attributes to it.
+ 6. Rebuild (docs/running BUILD). Read the end of the build output itself.
+ 7. Run the reference set (docs/running REFERENCE SET) and compare with its saved sim.stats. A
+    change that should move nothing moves nothing; a change that should move a result moves it
+    the way the design said, or the design was wrong.
+ 8. Run a sweep only once the reference set agrees with the design. Ask the owner before a sweep
+    that needs more cores than docs/machine allows.
+ 9. Read the answer out of finished runs only: ROI ended, sim.stats written, job.json ok.
+10. Commit what fixes a defect or adds a model; one line, docs/prose COMMITS. Add a docs/changelog
+    entry. Delete the reports/ file. A change that makes a decision adds its line to
+    docs/decisions and its reasons to docs/rationale in the same commit. A change that starts,
+    finishes, adds or reorders a step updates docs/plan in the same commit.
+11. Start the next iteration.
+
+CHANGES
+
+A change states its source: a published result, a measurement, or the owner's decision with its
+date. A timing or physical number comes from memory3d, a datasheet or a paper, or it stays out.
+The dumbest version that works. Every case the code can meet, and no case cut to fit the run in
+front of you.
+
+KNOWN TRAPS
+
+A partial run says nothing. A sweep's early rows are the short jobs.
+
+A measure that is not validated is not a result. Review the code that computes a number before
+announcing what it shows.
+
+run-sniper can exit 0 after an abort; job.json then says ok (reports/003). Check sim.out.
+
+A latency read from sim.stats can include time before the ROI (reports/004).
+
+A run whose queue models report num-requests-bad-time above zero carries a corrupt packet time
+(reports/002).
+
+Two runs that differ in more than the thing under study compare nothing. The single-trace runs
+and the multi-core runs differ in L3 size and mesh (reports/005).
+
+A run on a design with a known defect is not informative. Stop it, fix the defect, check on the
+reference set, and run again.
+
+Check `git status` after a scripted edit. A pattern that matches nothing says so silently.
+
+Kill by recorded pid. See docs/machine.
+
+Never delete a model or option that lost. Turn it off with the reason in docs/changelog.
+
+TOOLS
+
+A second model reviews a design and checks a citation. An agent takes a measurement, audits a
+sweep directory, or proposes sourced ideas, and reports what it found; the main session makes the
+change.
+
+REPORTING
+
+Every report to the owner states what changed against the reference readings in AGENTS.md, under
+which setup, and from which run directory.

@@ -1,0 +1,50 @@
+Style
+=====
+Write the least code that works. Read this before writing any. Sniper's simulator is C++ (follow
+the file you are in); the study's tools (tools/memory3d_*.py, sweep scripts) are Python 3 with
+type hints.
+
+CODE
+
+ 1. Write the dumbest solution that works.
+ 2. A lot of code is a bad solution. Stop and restructure instead of continuing.
+ 3. Use a common construct. A bug is visible in one and hidden in a bespoke abstraction.
+ 4. No speculative generality. No helper layer for one caller.
+ 5. Define an error out of existence. Make the bad state unrepresentable and the check is gone.
+ 6. No defensive scaffolding. A check for a state no caller can produce is dead weight.
+ 7. Enumerate the cases and refuse the rest. Never fall through to a default.
+ 8. One decision lives in one place. The bridge and the sweep driver pricing one thing two ways
+    is the defect to fix.
+ 9. Every physical or timing number comes from memory3d, a Sniper config file or a cited source.
+    A missing number stops the work and goes to the owner.
+10. A new model behaviour is a config knob under `config/`, read with Sim()->getCfg(). A change
+    that works is on by default in the study's configs; git is the way back. A knob nobody needs
+    is deleted.
+11. A new statistic is registered with registerStatsMetric so it lands in sim.stats, and is read
+    with sniper_lib, never parsed from sim.out.
+
+TESTS
+
+Sniper has no unit test suite. A change is tested on the reference set (docs/running REFERENCE
+SET), plus a microbenchmark when the change touches a model's timing.
+
+ 1. Write down the expected effect before running: which statistic moves, which way, by how much,
+    and why.
+ 2. Sniper is not deterministic: two runs of one job differ (ag_u_git_status on
+    tsv_16384k_ea9b4d7e_h_tree_bottom, 3 runs: 0.0014% in thread.nonidle_elapsed_time). A change
+    that should not move a result moves it by no more than that spread, measured on the same job.
+ 3. A model change is checked on a microbenchmark whose answer is known by hand: a pointer chase
+    gives latency, a stream gives bandwidth (tracker task P0.7).
+ 4. Use the smallest run that reaches the case: fewest cores and instructions.
+ 5. Break the code the check covers and watch the check fail.
+ 6. A whole sweep tests only what a whole sweep shows.
+
+COMMENTS
+
+ 1. Say what the code does. One or two lines.
+ 2. Say where a number came from.
+ 3. A constraint gets one sentence stating it.
+ 4. No statistics in a comment. A measurement goes in docs/changelog or the commit message, beside
+    the conditions it was taken under.
+ 5. Never narrate how the code used to work.
+ 6. A comment longer than the code it describes is wrong.

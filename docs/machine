@@ -1,0 +1,39 @@
+Shared machine
+==============
+The study runs on rsgvm19 (Rocky 8, glibc 2.28). Other people and agents use it.
+
+CORES
+
+The core budget is 16 host cores for sweeps plus 3 spare (owner, 2026-12-09). Pin sweeps to
+CPUs 96-111 with taskset. An 8-core simulation uses 3-6 host cores; bound --parallel by that.
+Ask the owner before going over the budget. The owner can ask for a pause at any time: SIGSTOP the
+runner's and each run-sniper's process group, SIGCONT to resume.
+
+PINNING
+
+Sniper counts host cores only among CPUs 0-83 (common/misc/config.cc:68, reports/001). Under
+taskset to CPUs 84 and above it counts 0 and the barrier never releases. Every pinned run sets
+`-c general/num_host_cores=N`.
+
+KILLING
+
+Never kill by pattern. `pkill -f <pattern>` matches every session on the machine, the killing
+shell included. Kill only the pids you started, every pid of a run included.
+
+MEMORY AND DISK
+
+Run `free -g` before a heavy job. Run directories go under /dev/shm while running (the sweep's
+--local-dir) and are copied to the sweep root on NFS when they finish.
+
+LONG RUNS
+
+A run that outlives the session starts detached:
+
+    setsid nohup <command> < /dev/null > <log> 2>&1 &
+
+Record its pid. `nohup` alone dies with the session.
+
+OTHER HOSTS
+
+The build is made on rsgvm19. Whether it runs on rsgvm20 (Ubuntu) is not checked. Never accept
+rsgvm20's SSH host key without asking the owner.

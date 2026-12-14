@@ -1,0 +1,42 @@
+Changelog
+=========
+What changed in the study and why, newest first. An entry is a date, a title in capitals, and a
+few plain sentences indented under it: what changed, why, and what it was measured on. An entry
+recording something tried and reverted is the most useful kind. No tables of results; name the run
+directory that holds them. Pending work is reports/.
+
+2026-12-14  ONE TREE, BUILT IN PLACE ON RSGVM19
+
+    snipersim-l3fix is now the only tree: el8/env.sh and the portable sift/Makefile moved in from
+    snipersim-l3fix-el8, which is deleted; memory3d moved in as the submodule repos/memory3d; the
+    two sweep roots moved to study/, with links left at their old paths. make clean leaves
+    decoder_lib/libdecoder.a, which held an Ubuntu build and failed the link
+    (__libc_single_threaded); it was removed and rebuilt. ag_u_git_status on
+    tsv_16384k_ea9b4d7e_h_tree_bottom, pinned to 4 host CPUs with num_host_cores=4: the new build
+    269,441,368,012 and 269,442,740,558 fs non-idle time, the el8 build 269,439,015,076 fs; the
+    el8 build's own run on 2026-12-09, unpinned, 269,639,014,636 fs (0.074% more), so pinning and
+    the host-core count move a result more than the build does.
+
+2026-12-14  AGENT STANDARDS OF PRACTICE
+
+    AGENTS.md, CLAUDE.md, docs/ and reports/ set how agents change, measure and report on the
+    study, adapted from fabric_synthesis. docs/plan holds the steps and every detour. An edit to
+    common/misc/config.cc for the host-core count (reports/001) was made before any design review
+    and is reverted until it goes through docs/review.
+
+2026-12-10  LOAD SWEEP
+
+    codex_sandbox on 8, 16, 32 and 64 cores, 6 designs, DDR5 with 1 and 8 controllers, 1 MB NUCA
+    slice a tile, pinned to CPUs 96-111 (memory_design_sweeps/loadsweep-100mm2). ddr5x8 added to
+    BASELINES in tools/memory3d_sweep.py.
+
+2026-12-10  MIX BASELINES RERUN WITH MATCHED L3 AND REFRESH OFF
+
+    The 4 mix baselines had an 8 MB L3 a core and refresh on; the long mix's baseline aborted.
+    Rerun with nuca 1024, refresh_interval=0, num_host_cores=8
+    (isoarea-100mm2/rerun-mix-baselines.sh); old runs in baseline-mixes-old-l3-8MB/.
+
+2026-12-08  ISO-AREA SWEEP
+
+    15 designs at 100 mm2, 23 single-core traces and 4 eight-core mixes, on the l3fix build
+    (memory_design_sweeps/isoarea-100mm2).

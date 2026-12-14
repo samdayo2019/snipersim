@@ -1,0 +1,66 @@
+Running
+=======
+LAYOUT
+
+    /nfs/pool0/sadayo24/snipersim-l3fix     this repository (github.com/samdayo2019/snipersim,
+                                            branch memory3d-study); the only tree
+    repos/memory3d                          submodule: the memory models
+    study/<sweep>/                          a sweep root: run.sh, designs, summaries in git; job
+                                            directories and logs untracked
+    el8/env.sh                              the Rocky 8 environment
+
+The older checkout /nfs/pool0/sadayo24/snipersim holds earlier sweeps in memory_design_sweeps/;
+its isoarea-100mm2, loadsweep-100mm2 and repos/memory3d are links into this tree. The agentic
+traces are in /nfs/pool0/sadayo24/sniper-workloads/agentic.
+
+BUILD
+
+On rsgvm19, in this tree:
+
+    source /opt/rh/gcc-toolset-14/enable; source el8/env.sh
+    CPATH=/nfs/pool0/sadayo24/sniper-deps/el8/include \
+    LIBRARY_PATH=/nfs/pool0/sadayo24/sniper-deps/el8/lib make -j8
+
+`el8/env.sh` must be sourced before run-sniper or tools/memory3d_*.py: it puts Python 3.12 and the
+memory3d venv on the path.
+
+SWEEPS
+
+tools/memory3d_sweep.py runs a set of memory3d designs and baselines over a workload list:
+`plan` lists the jobs, `run` runs them (a failed job reruns on the next `run`; --retries,
+--only-workloads), `collect` writes a results CSV. Each job's state is its job.json. Baselines are
+in BASELINES (tools/memory3d_sweep.py): `baseline` is DDR5-4800 with 1 controller (76.8 GB/s),
+`ddr5x8` the same with 8 controllers (614 GB/s).
+
+Each sweep root has a run.sh holding its whole setup:
+
+    study/isoarea-100mm2/run.sh
+                              15 designs; 23 single-core agentic traces (PART=traces) and 4
+                              eight-core mixes (PART=mixes); results-traces.csv, results-mixes.csv
+    study/loadsweep-100mm2/run.sh
+                              6 designs; codex_sandbox on 8, 16, 32, 64 cores (loads.tsv);
+                              baselines baseline and ddr5x8; results-loads.csv. 32 cores needs
+                              EXTRA="-c network/emesh_hop_by_hop/size=8:4"
+
+`study/isoarea-100mm2/peek.py` prints progress and speedups from the job directories and writes
+dash/cells.csv. It runs serially: sniper_lib hangs in threads.
+
+REFERENCE SET
+
+Not built yet (docs/plan step S1b). It will be three short runs with their saved sim.stats, rerun
+after every change:
+
+    codex_sandbox, 8 cores, ddr5x8
+    codex_sandbox, 8 cores, tsv_16384k_ea9b4d7e_h_tree_bottom
+    one single-core agentic trace, baseline
+
+A RESULT
+
+A run is a result when its job.json is ok, sim.out holds the ROI end, and sim.stats exists. A
+speedup compares two runs with the same CPU config (--cpu-config and --post-config).
+
+REPEATING A RUN
+
+A run repeats when the commit, the run.sh, the memory3d design and the workload trace are the same.
+Before a sweep, write `git rev-parse HEAD` to <sweep root>/commit.txt; the binary must be built from
+a clean tree at that commit.

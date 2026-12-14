@@ -1,0 +1,45 @@
+Rationale
+=========
+Why each line of docs/decisions was made. One section a decision, by its date and words.
+
+2026-12-08  ISO-AREA, 100 MM2
+
+    Stacked over the CPU, the memory's area is the CPU's footprint. 100 mm2 matches the earlier
+    agentic sweep and capacity_model.py. Bit density then shows up as capacity and bandwidth
+    density as bandwidth, at one area.
+
+2026-12-08  CAPACITY ANALYTICALLY
+
+    Sniper has no capacity shortfall: every address hits in main memory. A design too small for a
+    workload's footprint runs at full speed in simulation. capacity_model.py prices the shortfall
+    until tiering is modeled (docs/plan step P3.1).
+
+2026-12-10  ONE NUCA SLICE A TILE IN EVERY CONFIGURATION
+
+    The first mix baselines had an 8 MB L3 a core, the stacked runs 1 MB a tile; the speedup then
+    mixed the L3 with the memory. Rerun 4 of 4 with matched L3 (isoarea-100mm2/
+    rerun-mix-baselines.sh); old runs kept in baseline-mixes-old-l3-8MB/.
+
+2026-12-10  REFRESH OFF IN THE MIX BASELINES
+
+    With refresh on, the 8-core long mix aborted with negative elapsed time
+    (shmem_perf_model.cc:57) after 32 ms of simulated time, and run-sniper exited 0. The stacked
+    runs have refresh off. Rerun with refresh off: speedups 1.27-1.69x (isoarea-100mm2).
+
+2026-12-10  8-CONTROLLER DDR5 IS THE MAIN BASELINE
+
+    A server has 8 DDR5 channels. Against 1 controller the stacked designs read 6x faster at 8
+    cores, which says the baseline is starved, not that the memory is good. With 1 controller
+    codex_sandbox on 64 cores did not finish in 24 h.
+
+2026-12-14  NO TARGET NUMBER
+
+    The study's question is which memory property and which CPU limit move performance, and by
+    how much. A target would favor one design point before the measurements exist.
+
+2026-12-14  ONE TREE
+
+    Two trees needed every source change copied by hand, and a change copied to one and not the
+    other ran stale code. The study's scripts and results sat outside any repository and outside
+    the session's file view. A binary built on rsgvm19 against glibc 2.28 serves the study's runs;
+    rsgvm20 is not used.

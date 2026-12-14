@@ -1,0 +1,28 @@
+Decisions
+=========
+Calls the owner settled. Never reopen one, and never re-ask. Append only, newest last. How a thing
+works lives in its own doc; this file holds only choices. A later line overrides an earlier one it
+names.
+
+    2026-12-08  The study is iso-area: 100 mm2 of memory stacked over the CPU, the CPU's
+                footprint.
+    2026-12-08  15 designs, 5 TSV, 5 hybrid-bond, 5 monolithic 3D, from
+                agentic-mc8/designs.txt.
+    2026-12-08  Workloads: 23 single-core agentic traces and 4 eight-core mixes
+                (sniper-workloads/agentic).
+    2026-12-08  Runs use the l3fix build; the older agentic sweep used the binary before the NUCA
+                fix.
+    2026-12-08  Capacity enters analytically (capacity_model.py) until Sniper models a capacity
+                shortfall.
+    2026-12-09  The core budget is 16 host cores plus 3 spare.
+    2026-12-10  The load sweep runs codex_sandbox on 8 to 64 cores, 6 designs, baselines with 1
+                and 8 DDR5 controllers.
+    2026-12-10  Every configuration in a multi-core comparison has a 1 MB NUCA slice a tile.
+    2026-12-10  Refresh is off in the mix baselines, as in the stacked runs, until reports/002 is
+                fixed.
+    2026-12-10  The main DDR5 baseline is 8 controllers (ddr5x8, 614 GB/s).
+    2026-12-14  There is no target number. A result is a measured change attributed to one memory
+                property or one CPU limit.
+    2026-12-14  The plan is docs/plan. Every detour is written into it when found.
+    2026-12-14  One tree: snipersim-l3fix, built on rsgvm19, on github.com/samdayo2019/snipersim.
+                No separate el8 copy.

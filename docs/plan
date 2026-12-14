@@ -1,0 +1,120 @@
+Plan
+====
+The steps of the study, in order, with the one in progress marked NOW. Read this file to know what
+is happening and why. Every commit that starts, finishes, adds or reorders a step updates it. The
+tracker doc (https://claude.ai/artifact/5PJyJQNEBbNky3hBu82Ays) shows the same steps for reading;
+this file is the source and the doc follows it.
+
+THE END GOAL
+
+The paper shows what 100 mm2 of 3D-stacked main memory over the CPU gives agentic workloads, and
+why a conventional CPU gets so little of it: 1.1-1.5x where the memory's latency is 5-25x lower
+and its bandwidth higher (AGENTS.md READINGS). It then removes the CPU's limits one at a time (the
+ablation ladder, step P5.1) and measures what each buys, so the paper can say which changes a CPU
+needs to get large gains from capacity, bandwidth and latency.
+
+HOW THIS PLAN IS KEPT
+
+    One step is NOW at a time.
+    A DETOUR is a problem found during a step. It is written here the moment it is found
+    (owner, 2026-12-14). A detour that blocks the step becomes a lettered sub-step under it (S1a)
+    with its own reports/ file, and is marked NOW; the step it blocks stays open above it. A
+    detour that does not block goes to reports/ and into the step it belongs to, or to LATER.
+    Each step follows docs/review: design to the owner, second-model review, the change, the
+    reference set, then a sweep.
+    A step is judged by the runs it needs to show what it says, with the change on and off on
+    today's code; never against an old run's numbers.
+
+STATUS KEY
+
+    DONE   finished; its commits or run directories listed
+    NOW    in progress
+    NEXT   the next step
+    WAIT   needs the owner's go-ahead
+    open   not started
+
+THE STEPS
+
+ S0 DONE  First measurements.
+          Iso-area single-agent sweep, 15 designs, 23 traces: fast designs 1.13-1.18x, slow
+          0.76-0.80x (isoarea-100mm2). Mixes, 4 of 4 baselines rerun with matched L3 and refresh
+          off: 1.27-1.69x. Load sweep, 8 to 64 agents, 6 designs, DDR5 with 1 and 8 controllers
+          (loadsweep-100mm2). Explainer page with charts and bottleneck cases:
+          https://claude.ai/artifact/WAKFrYzURMe45xR1bBWAqG.
+
+ S1 NOW   Agent standards of practice, adapted from fabric_synthesis.
+          AGENTS.md, CLAUDE.md, docs/, reports/. A detour taken at P0.1, whose code edit began
+          with no design review; that edit is reverted until it goes through docs/review.
+          S1a  DONE  Write the standards files.
+          S1b  NEXT  Build the reference set (docs/running REFERENCE SET).
+          S1c  DONE  The model fixes, bridge, sweep driver and memory3d (submodule) committed
+                     on branch memory3d-study; commits 57eebef..4a7b156.
+          S1d  DONE  One tree (owner, 2026-12-14): built on rsgvm19 in place; study/ holds the
+                     sweeps, repos/memory3d the models; the el8 copy is deleted. The new build
+                     matches the el8 build within run-to-run spread (docs/changelog).
+
+ P0       Trustworthy measurements.
+          P0.1 NEXT  Host-core autodetect counts only CPUs 0-83. reports/001.
+          P0.2 open  Negative elapsed time with refresh on. reports/002.
+          P0.3 open  The sweep marks an aborted run ok. reports/003.
+          P0.4 open  DRAM latency includes time before the ROI. reports/004.
+          P0.5 open  A latency breakdown of each miss (L2, NoC, L3, controller, DRAM) via
+                     ShmemPerf; attributes the 23 ns mesh delay.
+          P0.6 open  Occupancy statistics: core miss slots, NoC link queues, controller queues.
+          P0.7 open  Microbenchmarks: pointer chase, stream, loaded-latency curve, to check each
+                     memory model against memory3d's numbers.
+          P0.8 open  A fair single-agent reference: the 8-tile chip with one core active.
+                     reports/005.
+
+ P1       The memory system's structure.
+          P1.1 WAIT  A vault over each tile: one channel a tile at 16, 32, 64 cores; 18 jobs on
+                     CPUs 96-111; DDR5 stays at 8 controllers.
+          P1.2 open  Page placement: interleaved against local first touch.
+          P1.3 open  The vertical link model: TSV or hybrid-bond bandwidth and latency a vault.
+          P1.4 open  Stacked DRAM timing: tFAW, tRRD, refresh, read-write turnaround. The real
+                     limit today is banks x bank_open_delay, not peak_bandwidth_gbps.
+
+ P2       The chip around the memory.
+          P2.1 open  NoC width sweep and a separate memory network (today 64 bits a cycle, hop
+                     latency 2).
+          P2.2 open  The L3: none, smaller, bypass, home tile over its vault.
+          P2.3 open  Memory-level parallelism: L1 miss slots, load queue, ROB. Cores use fewer
+                     than half of their 50 miss slots.
+          P2.4 open  Prefetching for a low-latency, high-bandwidth memory.
+
+ P3       Capacity.
+          P3.1 WAIT  Capacity tiering (tiered_dram_cntlr, cxl_memory_tier_manager): 100 mm2
+                     holds less than the workloads' footprint.
+          P3.2 open  TLBs and huge pages (the data TLB is size 0 today).
+
+ P4       Scale.
+          P4.1 open  64 to 256 agents with real footprints.
+          P4.2 open  LLM decode kernels.
+          P4.3 open  Sampling, to bound long runs (DDR5 with 1 controller on 64 cores passed
+                     24 h).
+
+ P5       The ablation ladder.
+          P5.1 open  Steps 0-7, one limit removed at a time: baseline, vault per tile, local
+                     placement, wider NoC, L3 rethink, more MLP, prefetching, capacity tiering.
+
+LATER
+
+    X.1  A dashboard with loaded-latency curves. The old dashboard's tools went with the account
+         change.
+
+DETOURS TAKEN
+
+    Dates are the day the detour was found or, for the three 2026-12-14 lines, written down.
+
+    2026-12-14  The project is spread over four directories: S1d, done the same day.
+    2026-12-14  No agent standards existed when P0.1's edit began: step S1.
+    2026-12-14  The 1-agent and 8-agent setups differ (8 MB local L3, no mesh against 1 MB a
+                tile on a mesh): P0.8, reports/005.
+    2026-12-14  mix8_long's DRAM latency disagrees with its speedup: P0.4.
+    2026-12-14  The mesh, not the memory, limits the chip at 64 agents (perimeter controllers;
+                link-input queueing 23.1 of 23.5 ns): P1.1, P2.1.
+    2026-12-11  DDR5 with 1 controller on 64 cores passed 24 h: accepted as missing; P4.3.
+    2026-12-10  32 cores need network/emesh_hop_by_hop/size=8:4. Fixed in the run; 8 of 8 ok.
+    2026-12-10  Pinned runs hung at 0% CPU: P0.1, workaround general/num_host_cores=8.
+    2026-12-10  The long mix's baseline aborted with refresh on and was marked ok: P0.2, P0.3.
+    2026-12-10  The mix baselines had an 8 MB L3: rerun with 1 MB a tile, 4 of 4 ok.

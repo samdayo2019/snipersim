@@ -1,0 +1,31 @@
+Prose
+=====
+Write like a man page. Check prose against this list before committing.
+
+RULES
+
+ 1. Say what it does. First sentence. Subject, verb, object.
+ 2. State facts. No rationale, no opinion, no selling.
+ 3. One clause per sentence.
+ 4. Every word carries information. Delete the rest.
+ 5. Never hedge. No "should", "might", "generally", "typically".
+ 6. Present tense. Active voice. Third person.
+ 7. Name the knob and the file. Give a `file:line` for each mechanism, so a claim can be checked.
+ 8. Describe what exists now. No history; history goes in docs/changelog.
+ 9. State known problems plainly, and point to their reports/ file.
+10. Only what belongs in this file.
+11. Plain text. Underlined title. Sections in capitals. Indented blocks. No markdown. Wrap at 100.
+12. Terse beats long. Vague fails.
+13. Descriptive names. A design is named by its full memory3d name the first time
+    (tsv_16384k_ea9b4d7e_h_tree_bottom), a run by what it is (codex_sandbox on 64 cores), never a
+    bare tag.
+
+NUMBERS
+
+A number in prose names what it measures, its units and where it came from: the run directory or
+the command. A number with no source is left out.
+
+COMMITS
+
+One imperative lower-case line saying what changed. A measurement the change moved goes on a second
+paragraph with its conditions. The attribution lines the session requires go last.

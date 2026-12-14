@@ -1,0 +1,14 @@
+Reports
+=======
+Pending problems, one file an item, named `NNN-<what-is-wrong>.md` and ordered by name. A file
+holds:
+
+    the problem, in one or two sentences
+    where: file:line
+    the evidence: the command and its output, or the quoted lines
+    the failing case: concrete inputs and the wrong output
+    the expected effect on the reference readings in AGENTS.md, with its reasoning
+    the fix
+
+A file is deleted in the commit that lands its fix, and the fix gets a docs/changelog entry. The
+order of work is docs/plan: its steps name the reports each one closes.
