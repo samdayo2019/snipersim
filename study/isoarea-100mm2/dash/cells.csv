@@ -1,0 +1,410 @@
+design,tech,workload,kind,speedup,lat_ns,gbs,ddr5_lat_ns,ddr5_gbs
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_grep_file,trace,1.2629,17.65,3.925,68.31,3.217
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_bash_c,trace,1.2879,15.15,5.136,64.18,4.034
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_cc1_redis_server,trace,1.0112,22.77,0.315,68.83,0.315
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,mix8_codex,mix,4.2222,61.07,154.543,415.92,36.914
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_cc1plus_fmt_os,trace,1.0375,23.48,0.875,73.15,0.862
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_go_compile_gin,trace,1.1659,20.91,2.217,69.19,1.971
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_interp_cell,trace,1.2893,19.86,4.026,60.38,3.187
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_rustc_semver,trace,1.3372,19.23,8.153,80.89,6.156
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_as_small,trace,1.0387,18.77,1.279,83.93,1.236
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_mcp_git,trace,1.0203,26.02,0.922,70.22,0.916
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_node_eval,trace,1.0351,18.69,1.144,83.67,1.112
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_py_sympy,trace,1.0115,23.55,0.521,76.19,0.523
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_wasm_python,trace,1.016,12.9,0.312,107.55,0.307
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_ld_small,trace,1.0271,15.64,0.992,147.87,0.966
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_pytest_termui,trace,1.0095,25.56,0.247,71.46,0.251
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_codex_sandbox,trace,2.2253,22.38,40.897,80.56,18.368
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_cc1_small,trace,1.006,17.24,0.24,76.18,0.24
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,mix8_long,mix,,114.29,17.488,,
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_uv_tool_run,trace,1.1427,15.58,5.385,76.37,4.715
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_deno_eval,trace,1.044,19.81,1.947,78.4,1.87
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_conda_activate,trace,1.0536,22.32,1.128,67.07,1.078
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_git_status,trace,1.1497,14.62,4.239,64.6,3.723
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_podman_exec,trace,1.0964,20.49,2.98,86.23,2.736
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_go_compile_small,trace,1.1146,16.48,2.276,74.31,2.109
+tsv_16384k_df6f3a13_mat_bus_bottom,TSV,ag_u_go_vet_small,trace,1.142,16.76,2.473,74.66,2.267
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_bash_c,trace,1.3399,8.94,5.294,64.18,4.034
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_grep_file,trace,1.3172,9.05,4.084,68.31,3.217
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_cc1plus_fmt_os,trace,1.0479,10.65,0.872,73.15,0.862
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_cc1_redis_server,trace,1.0145,10.27,0.313,68.83,0.315
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,mix8_codex,mix,6.0895,9.51,222.692,415.92,36.914
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_go_compile_gin,trace,1.2207,10.18,2.275,69.19,1.971
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_rustc_semver,trace,1.4407,9.1,8.756,80.89,6.156
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_interp_cell,trace,1.3911,10.13,4.29,60.38,3.187
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_as_small,trace,1.0457,8.64,1.289,83.93,1.236
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_mcp_git,trace,1.0296,10.89,0.922,70.22,0.916
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,mix8_long,mix,,17.96,21.184,,
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_conda_activate,trace,1.0695,10.21,1.14,67.07,1.078
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_go_vet_small,trace,1.1763,9.26,2.512,74.66,2.267
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_podman_exec,trace,1.1155,9.45,3.024,86.23,2.736
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_go_compile_small,trace,1.1435,9.13,2.294,74.31,2.109
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_cc1_small,trace,1.0073,8.89,0.24,76.18,0.24
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_py_sympy,trace,1.0144,10.6,0.518,76.19,0.523
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_node_eval,trace,1.0415,9.52,1.149,83.67,1.112
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_uv_tool_run,trace,1.1683,8.69,5.501,76.37,4.715
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_ld_small,trace,1.0292,8.59,0.994,147.87,0.966
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_pytest_termui,trace,1.0122,10.96,0.24,71.46,0.251
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_wasm_python,trace,1.0213,8.3,0.314,107.55,0.307
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_codex_sandbox,trace,2.955,8.77,54.32,80.56,18.368
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_git_status,trace,1.1764,8.73,4.34,64.6,3.723
+tsv_16384k_ea9b4d7e_h_tree_bottom,TSV,ag_u_deno_eval,trace,1.0519,9.46,1.958,78.4,1.87
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_bash_c,trace,1.2854,14.05,5.121,64.18,4.034
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_grep_file,trace,1.2681,14.83,3.989,68.31,3.217
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_go_compile_gin,trace,1.1948,13.94,2.245,69.19,1.971
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,mix8_codex,mix,6.0377,13.18,220.807,415.92,36.914
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_cc1plus_fmt_os,trace,1.0433,14.29,0.874,73.15,0.862
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_cc1_redis_server,trace,1.0131,13.4,0.315,68.83,0.315
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_as_small,trace,1.0415,14.31,1.288,83.93,1.236
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_rustc_semver,trace,1.387,13.5,8.455,80.89,6.156
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_interp_cell,trace,1.3286,14.04,4.127,60.38,3.187
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_mcp_git,trace,1.0256,14.07,0.925,70.22,0.916
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_go_vet_small,trace,1.1531,14.64,2.499,74.66,2.267
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_py_sympy,trace,1.0131,14.2,0.521,76.19,0.523
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_wasm_python,trace,1.016,13.03,0.312,107.55,0.307
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_ld_small,trace,1.0272,14.05,0.992,147.87,0.966
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_pytest_termui,trace,1.011,14.28,0.244,71.46,0.251
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_git_status,trace,1.151,13.95,4.258,64.6,3.723
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_uv_tool_run,trace,1.1507,13.81,5.419,76.37,4.715
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_codex_sandbox,trace,2.806,13.14,51.53,80.56,18.368
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_go_compile_small,trace,1.1264,14.45,2.287,74.31,2.109
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_node_eval,trace,1.0375,13.14,1.146,83.67,1.112
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_conda_activate,trace,1.0613,14.25,1.134,67.07,1.078
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_podman_exec,trace,1.106,13.93,3.006,86.23,2.736
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,mix8_long,mix,,134.19,16.985,,
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_cc1_small,trace,1.0065,13.94,0.24,76.18,0.24
+tsv_4096k_fd7d4fc6_h_tree_bottom,TSV,ag_u_deno_eval,trace,1.0476,13.03,1.953,78.4,1.87
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_bash_c,trace,1.3494,8.53,5.306,64.18,4.034
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_grep_file,trace,1.3229,8.63,4.15,68.31,3.217
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,mix8_codex,mix,6.0986,8.97,222.898,415.92,36.914
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_cc1plus_fmt_os,trace,1.0485,10.15,0.872,73.15,0.862
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_cc1_redis_server,trace,1.0146,9.76,0.312,68.83,0.315
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_go_compile_gin,trace,1.2235,9.68,2.283,69.19,1.971
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_interp_cell,trace,1.3977,9.63,4.306,60.38,3.187
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_as_small,trace,1.0461,8.3,1.291,83.93,1.236
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_mcp_git,trace,1.03,10.38,0.923,70.22,0.916
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_rustc_semver,trace,1.4466,8.73,8.789,80.89,6.156
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_deno_eval,trace,1.0524,9.07,1.958,78.4,1.87
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_ld_small,trace,1.0296,8.25,0.994,147.87,0.966
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_pytest_termui,trace,1.0123,10.44,0.238,71.46,0.251
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_wasm_python,trace,1.0214,8.01,0.314,107.55,0.307
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_py_sympy,trace,1.0145,10.07,0.519,76.19,0.523
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_uv_tool_run,trace,1.1691,8.33,5.507,76.37,4.715
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_node_eval,trace,1.0421,9.11,1.149,83.67,1.112
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_cc1_small,trace,1.0074,8.51,0.24,76.18,0.24
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_git_status,trace,1.1781,8.37,4.332,64.6,3.723
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_codex_sandbox,trace,2.9635,8.47,54.434,80.56,18.368
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_conda_activate,trace,1.0702,9.75,1.139,67.07,1.078
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,mix8_long,mix,,14.76,20.98,,
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_podman_exec,trace,1.1163,9.0,3.025,86.23,2.736
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_go_vet_small,trace,1.1786,8.76,2.517,74.66,2.267
+tsv_4096k_fd7d4fc6_mat_bus_side,TSV,ag_u_go_compile_small,trace,1.1456,8.69,2.306,74.31,2.109
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_bash_c,trace,1.3576,7.98,5.388,64.18,4.034
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_grep_file,trace,1.3326,7.98,4.152,68.31,3.217
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_cc1plus_fmt_os,trace,1.0504,7.69,0.87,73.15,0.862
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,mix8_codex,mix,6.0992,8.05,223.113,415.92,36.914
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_go_compile_gin,trace,1.2319,7.92,2.294,69.19,1.971
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_cc1_redis_server,trace,1.0152,7.45,0.313,68.83,0.315
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_as_small,trace,1.0467,7.63,1.289,83.93,1.236
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_rustc_semver,trace,1.4637,8.0,8.884,80.89,6.156
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_interp_cell,trace,1.4121,8.0,4.336,60.38,3.187
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_mcp_git,trace,1.0392,7.87,0.928,70.22,0.916
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_wasm_python,trace,1.0059,6.96,0.309,107.55,0.307
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_py_sympy,trace,1.0149,7.85,0.519,76.19,0.523
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_pytest_termui,trace,1.0128,7.7,0.238,71.46,0.251
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_git_status,trace,1.1856,7.97,4.356,64.6,3.723
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_ld_small,trace,1.0299,7.87,0.994,147.87,0.966
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_go_vet_small,trace,1.1863,7.88,2.535,74.66,2.267
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_uv_tool_run,trace,1.1732,7.97,5.529,76.37,4.715
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_podman_exec,trace,1.1189,7.93,3.033,86.23,2.736
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_conda_activate,trace,1.0725,7.81,1.141,67.07,1.078
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_cc1_small,trace,1.0077,7.41,0.24,76.18,0.24
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_node_eval,trace,1.0433,7.86,1.15,83.67,1.112
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_codex_sandbox,trace,2.9913,8.02,54.96,80.56,18.368
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_go_compile_small,trace,1.151,7.87,2.309,74.31,2.109
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,mix8_long,mix,,10.97,22.249,,
+tsv_pl_r512_c256_m4_d1 (planar-est),TSV,ag_u_deno_eval,trace,1.0537,7.87,1.961,78.4,1.87
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_bash_c,trace,1.3604,7.87,5.379,64.18,4.034
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_grep_file,trace,1.3364,7.88,4.151,68.31,3.217
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_cc1plus_fmt_os,trace,1.0505,7.6,0.87,73.15,0.862
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,mix8_codex,mix,6.0954,7.95,222.781,415.92,36.914
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_cc1_redis_server,trace,1.0152,7.36,0.312,68.83,0.315
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_rustc_semver,trace,1.4659,7.9,8.896,80.89,6.156
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_interp_cell,trace,1.4148,7.91,4.341,60.38,3.187
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_go_compile_gin,trace,1.2326,7.83,2.291,69.19,1.971
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_as_small,trace,1.0471,7.53,1.291,83.93,1.236
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_mcp_git,trace,1.0315,7.78,0.921,70.22,0.916
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_py_sympy,trace,1.015,7.76,0.519,76.19,0.523
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_deno_eval,trace,1.0538,7.78,1.961,78.4,1.87
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_ld_small,trace,1.03,7.77,0.995,147.87,0.966
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_podman_exec,trace,1.1191,7.83,3.033,86.23,2.736
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_node_eval,trace,1.0434,7.77,1.15,83.67,1.112
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_go_compile_small,trace,1.1516,7.76,2.308,74.31,2.109
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_codex_sandbox,trace,2.9934,7.92,54.989,80.56,18.368
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_go_vet_small,trace,1.1869,7.78,2.528,74.66,2.267
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_cc1_small,trace,1.0077,7.31,0.24,76.18,0.24
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_git_status,trace,1.1864,7.87,4.359,64.6,3.723
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_wasm_python,trace,1.0059,6.86,0.309,107.55,0.307
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_pytest_termui,trace,1.0128,7.61,0.236,71.46,0.251
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_conda_activate,trace,1.0728,7.71,1.14,67.07,1.078
+tsv_pl_r512_c256_m4_d1 (planarside-est),TSV,ag_u_uv_tool_run,trace,1.1737,7.87,5.531,76.37,4.715
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_py_sympy,trace,1.015,8.49,0.516,76.19,0.523
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_conda_activate,trace,1.073,8.25,1.139,67.07,1.078
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_codex_sandbox,trace,2.9816,8.08,54.809,80.56,18.368
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,mix8_tools_a,mix,1.2385,8.6,34.234,115.43,25.25
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_rustc_semver,trace,1.4581,8.0,8.858,80.89,6.156
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_ld_small,trace,1.0301,7.36,0.995,147.87,0.966
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_as_small,trace,1.047,7.41,1.29,83.93,1.236
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_bash_c,trace,1.3535,7.9,5.348,64.18,4.034
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_podman_exec,trace,1.1171,7.95,3.027,86.23,2.736
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_cc1_redis_server,trace,1.0151,8.45,0.313,68.83,0.315
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_mcp_git,trace,1.0315,8.66,0.922,70.22,0.916
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,mix8_tools_b,mix,1.1786,8.44,52.786,88.67,27.918
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_cc1plus_fmt_os,trace,1.0503,8.37,0.87,73.15,0.862
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_git_status,trace,1.1829,7.61,4.355,64.6,3.723
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,mix8_codex,mix,6.0839,8.42,222.582,415.92,36.914
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_uv_tool_run,trace,1.1714,7.57,5.524,76.37,4.715
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_deno_eval,trace,1.0535,8.09,1.96,78.4,1.87
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_go_compile_small,trace,1.1516,7.49,2.305,74.31,2.109
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_cc1_small,trace,1.0077,7.51,0.24,76.18,0.24
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_go_vet_small,trace,1.186,7.68,2.541,74.66,2.267
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_wasm_python,trace,1.0057,7.2,0.309,107.55,0.307
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_pytest_termui,trace,1.0128,8.64,0.237,71.46,0.251
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_grep_file,trace,1.3287,8.08,4.143,68.31,3.217
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_go_compile_gin,trace,1.2334,8.18,2.295,69.19,1.971
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_u_node_eval,trace,1.0434,8.05,1.15,83.67,1.112
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,ag_interp_cell,trace,1.4169,8.39,4.352,60.38,3.187
+hybrid_bond_16384k_0ee9df14_mat_bus_bottom,HB,mix8_long,mix,,15.24,22.027,,
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,mix8_codex,mix,6.0889,9.91,222.579,415.92,36.914
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_git_status,trace,1.1734,9.6,4.323,64.6,3.723
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_podman_exec,trace,1.1145,9.96,3.022,86.23,2.736
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_go_compile_small,trace,1.1422,9.89,2.3,74.31,2.109
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_interp_cell,trace,1.3828,10.32,4.266,60.38,3.187
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_node_eval,trace,1.0412,9.85,1.149,83.67,1.112
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_py_sympy,trace,1.0143,10.51,0.518,76.19,0.523
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_bash_c,trace,1.3345,9.76,5.254,64.18,4.034
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_go_vet_small,trace,1.174,9.97,2.529,74.66,2.267
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_rustc_semver,trace,1.4435,9.73,8.773,80.89,6.156
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_pytest_termui,trace,1.0121,10.69,0.24,71.46,0.251
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_grep_file,trace,1.3116,9.86,4.076,68.31,3.217
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_wasm_python,trace,1.0213,9.26,0.314,107.55,0.307
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_ld_small,trace,1.029,9.5,0.993,147.87,0.966
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_go_compile_gin,trace,1.2185,10.31,2.27,69.19,1.971
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,mix8_tools_b,mix,1.1765,9.78,52.551,88.67,27.918
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_conda_activate,trace,1.0687,10.34,1.139,67.07,1.078
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_cc1_small,trace,1.0073,9.66,0.24,76.18,0.24
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_as_small,trace,1.0453,9.57,1.29,83.93,1.236
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_codex_sandbox,trace,2.9784,9.51,54.715,80.56,18.368
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_deno_eval,trace,1.0516,9.81,1.957,78.4,1.87
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_u_uv_tool_run,trace,1.1659,9.59,5.487,76.37,4.715
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_cc1plus_fmt_os,trace,1.0476,10.55,0.871,73.15,0.862
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,mix8_tools_a,mix,1.2318,10.11,33.987,115.43,25.25
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_cc1_redis_server,trace,1.0144,10.22,0.312,68.83,0.315
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,ag_mcp_git,trace,1.0292,10.63,0.923,70.22,0.916
+hybrid_bond_16384k_a79b58f7_mat_bus_bottom,HB,mix8_long,mix,,35.65,21.349,,
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_py_sympy,trace,1.0153,7.5,0.515,76.19,0.523
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_go_compile_gin,trace,1.2398,7.15,2.299,69.19,1.971
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_git_status,trace,1.1922,6.37,4.384,64.6,3.723
+hybrid_bond_256k_60219742_mat_bus_side,HB,mix8_tools_a,mix,1.2429,7.26,34.616,115.43,25.25
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_ld_small,trace,1.0306,6.23,0.995,147.87,0.966
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_podman_exec,trace,1.1207,6.71,3.035,86.23,2.736
+hybrid_bond_256k_60219742_mat_bus_side,HB,mix8_codex,mix,6.106,7.16,223.4,415.92,36.914
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_go_vet_small,trace,1.1932,6.42,2.539,74.66,2.267
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_as_small,trace,1.0477,6.25,1.292,83.93,1.236
+hybrid_bond_256k_60219742_mat_bus_side,HB,mix8_tools_b,mix,1.1812,7.05,53.049,88.67,27.918
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_cc1plus_fmt_os,trace,1.0515,7.4,0.868,73.15,0.862
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_grep_file,trace,1.3462,6.61,4.202,68.31,3.217
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_rustc_semver,trace,1.4775,6.64,8.965,80.89,6.156
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_cc1_small,trace,1.0079,6.41,0.239,76.18,0.24
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_node_eval,trace,1.0445,7.08,1.151,83.67,1.112
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_pytest_termui,trace,1.0131,7.71,0.235,71.46,0.251
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_interp_cell,trace,1.4371,7.08,4.401,60.38,3.187
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_wasm_python,trace,1.006,6.13,0.309,107.55,0.307
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_go_compile_small,trace,1.1563,6.3,2.309,74.31,2.109
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_bash_c,trace,1.3774,6.52,5.431,64.18,4.034
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_cc1_redis_server,trace,1.0155,7.58,0.313,68.83,0.315
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_codex_sandbox,trace,3.0086,6.55,55.273,80.56,18.368
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_uv_tool_run,trace,1.1758,6.3,5.538,76.37,4.715
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_mcp_git,trace,1.0325,7.72,0.921,70.22,0.916
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_conda_activate,trace,1.075,7.18,1.142,67.07,1.078
+hybrid_bond_256k_60219742_mat_bus_side,HB,ag_u_deno_eval,trace,1.0547,7.05,1.962,78.4,1.87
+hybrid_bond_256k_60219742_mat_bus_side,HB,mix8_long,mix,,52.39,19.158,,
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_bash_c,trace,1.3576,8.17,5.366,64.18,4.034
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_interp_cell,trace,1.4189,7.47,4.353,60.38,3.187
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_cc1plus_fmt_os,trace,1.0506,7.18,0.87,73.15,0.862
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_node_eval,trace,1.0436,7.24,1.15,83.67,1.112
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_as_small,trace,1.0469,7.5,1.29,83.93,1.236
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_uv_tool_run,trace,1.1735,7.79,5.527,76.37,4.715
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_grep_file,trace,1.3306,8.35,4.154,68.31,3.217
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_go_compile_small,trace,1.1528,7.46,2.301,74.31,2.109
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_cc1_small,trace,1.0077,7.34,0.24,76.18,0.24
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_go_vet_small,trace,1.1872,7.69,2.516,74.66,2.267
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_deno_eval,trace,1.0539,7.38,1.961,78.4,1.87
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_mcp_git,trace,1.0317,7.13,0.922,70.22,0.916
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_wasm_python,trace,1.0058,7.33,0.309,107.55,0.307
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_ld_small,trace,1.0299,7.4,0.995,147.87,0.966
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_pytest_termui,trace,1.0129,7.1,0.237,71.46,0.251
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_go_compile_gin,trace,1.2345,7.23,2.295,69.19,1.971
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_git_status,trace,1.1851,7.72,4.347,64.6,3.723
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_py_sympy,trace,1.0151,7.18,0.514,76.19,0.523
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_codex_sandbox,trace,2.9859,8.27,54.843,80.56,18.368
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_cc1_redis_server,trace,1.0152,7.09,0.314,68.83,0.315
+hybrid_bond_pl_r512_c256_m1_d256,HB,mix8_codex,mix,6.0883,8.19,222.585,415.92,36.914
+hybrid_bond_pl_r512_c256_m1_d256,HB,mix8_tools_b,mix,1.1794,7.98,52.774,88.67,27.918
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_podman_exec,trace,1.1192,7.62,3.033,86.23,2.736
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_rustc_semver,trace,1.4673,7.89,8.901,80.89,6.156
+hybrid_bond_pl_r512_c256_m1_d256,HB,ag_u_conda_activate,trace,1.0734,7.23,1.141,67.07,1.078
+hybrid_bond_pl_r512_c256_m1_d256,HB,mix8_tools_a,mix,1.2391,7.8,34.258,115.43,25.25
+hybrid_bond_pl_r512_c256_m1_d256,HB,mix8_long,mix,,20.59,20.102,,
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_grep_file,trace,0.7426,76.66,2.335,68.31,3.217
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_ld_small,trace,0.9632,115.05,0.93,147.87,0.966
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_cc1_small,trace,0.9499,172.65,0.227,76.18,0.24
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_cc1plus_fmt_os,trace,0.7527,289.02,0.645,73.15,0.862
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_bash_c,trace,0.7172,76.15,2.822,64.18,4.034
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_node_eval,trace,0.8612,185.89,0.955,83.67,1.112
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_interp_cell,trace,0.4932,217.57,1.538,60.38,3.187
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_conda_activate,trace,0.7444,250.54,0.798,67.07,1.078
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_codex_sandbox,trace,1.0856,77.51,19.949,80.56,18.368
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_go_compile_gin,trace,0.4698,339.19,0.931,69.19,1.971
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_podman_exec,trace,0.7651,164.61,2.087,86.23,2.736
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_go_vet_small,trace,0.5352,183.99,1.18,74.66,2.267
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_as_small,trace,0.9226,93.24,1.136,83.93,1.236
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_rustc_semver,trace,0.5197,124.17,3.182,80.89,6.156
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_cc1_redis_server,trace,0.8914,384.25,0.28,68.83,0.315
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_deno_eval,trace,0.8661,165.07,1.618,78.4,1.87
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_uv_tool_run,trace,0.8056,81.75,3.797,76.37,4.715
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_go_compile_small,trace,0.5553,192.04,1.149,74.31,2.109
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_git_status,trace,0.7328,105.11,2.697,64.6,3.723
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_mcp_git,trace,0.8303,306.77,0.758,70.22,0.916
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_wasm_python,trace,0.9807,116.38,0.301,107.55,0.307
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_pytest_termui,trace,0.9262,404.22,0.231,71.46,0.251
+hybrid_bond_vbl_p128_c512_t1_a4,HB,ag_u_py_sympy,trace,0.9145,331.45,0.475,76.19,0.523
+hybrid_bond_vbl_p128_c512_t1_a4,HB,mix8_codex,mix,2.4648,142.61,90.197,415.92,36.914
+hybrid_bond_vbl_p128_c512_t1_a4,HB,mix8_tools_a,mix,0.7112,202.31,16.88,115.43,25.25
+hybrid_bond_vbl_p128_c512_t1_a4,HB,mix8_long,mix,,236.16,11.597,,
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_go_compile_small,trace,1.1538,7.15,2.306,74.31,2.109
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_git_status,trace,1.1891,7.27,4.361,64.6,3.723
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_deno_eval,trace,1.0542,8.77,1.962,78.4,1.87
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_grep_file,trace,1.3403,7.53,4.187,68.31,3.217
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_cc1_small,trace,1.0078,7.44,0.239,76.18,0.24
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_conda_activate,trace,1.0738,8.77,1.142,67.07,1.078
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_node_eval,trace,1.0438,8.76,1.15,83.67,1.112
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_podman_exec,trace,1.1202,8.07,3.035,86.23,2.736
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_go_vet_small,trace,1.1893,7.25,2.534,74.66,2.267
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_rustc_semver,trace,1.4734,7.91,8.937,80.89,6.156
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_uv_tool_run,trace,1.1764,7.25,5.539,76.37,4.715
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_bash_c,trace,1.366,7.46,5.377,64.18,4.034
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_codex_sandbox,trace,3.0021,7.91,55.153,80.56,18.368
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_ld_small,trace,1.0303,7.13,0.995,147.87,0.966
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_as_small,trace,1.0473,7.17,1.289,83.93,1.236
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_wasm_python,trace,1.0103,7.1,0.31,107.55,0.307
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_cc1_redis_server,trace,1.0153,9.47,0.313,68.83,0.315
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_mcp_git,trace,1.0319,9.77,0.923,70.22,0.916
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_cc1plus_fmt_os,trace,1.0509,9.27,0.87,73.15,0.862
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_go_compile_gin,trace,1.2359,8.68,2.296,69.19,1.971
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_interp_cell,trace,1.4251,8.54,4.366,60.38,3.187
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_u_py_sympy,trace,1.0151,9.34,0.516,76.19,0.523
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,ag_pytest_termui,trace,1.0129,9.67,0.237,71.46,0.251
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,mix8_codex,mix,6.1114,8.93,223.414,415.92,36.914
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,mix8_long,mix,,25.36,21.372,,
+m3d_10nm_1024k_51021069_mat_bus_side,M3D,mix8_tools_a,mix,1.2405,9.09,34.384,115.43,25.25
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_grep_file,trace,1.2841,12.54,4.002,68.31,3.217
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_bash_c,trace,1.3056,12.55,5.211,64.18,4.034
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_rustc_semver,trace,1.4222,13.19,8.649,80.89,6.156
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_as_small,trace,1.0426,12.52,1.287,83.93,1.236
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_codex_sandbox,trace,2.8338,13.16,52.074,80.56,18.368
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_cc1_small,trace,1.0069,12.65,0.24,76.18,0.24
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_conda_activate,trace,1.0645,14.04,1.136,67.07,1.078
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_cc1plus_fmt_os,trace,1.0457,14.65,0.872,73.15,0.862
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,mix8_codex,mix,6.039,14.23,220.886,415.92,36.914
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_interp_cell,trace,1.3492,13.78,4.18,60.38,3.187
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_pytest_termui,trace,1.0117,14.8,0.24,71.46,0.251
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_go_compile_gin,trace,1.206,13.89,2.258,69.19,1.971
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_mcp_git,trace,1.0275,15.03,0.924,70.22,0.916
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_cc1_redis_server,trace,1.0137,14.47,0.315,68.83,0.315
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_git_status,trace,1.1606,12.54,4.288,64.6,3.723
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_node_eval,trace,1.0391,14.24,1.147,83.67,1.112
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_wasm_python,trace,1.0205,12.53,0.314,107.55,0.307
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_go_vet_small,trace,1.1621,12.55,2.511,74.66,2.267
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_uv_tool_run,trace,1.1567,12.54,5.451,76.37,4.715
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,mix8_long,mix,,18.41,22.1,,
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_go_compile_small,trace,1.1346,12.54,2.294,74.31,2.109
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_deno_eval,trace,1.0493,14.15,1.954,78.4,1.87
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_py_sympy,trace,1.0137,14.5,0.52,76.19,0.523
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_ld_small,trace,1.0279,12.52,0.993,147.87,0.966
+m3d_10nm_16384k_r256_c128_m4_d64_non_side,M3D,ag_u_podman_exec,trace,1.1101,13.37,3.012,86.23,2.736
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_grep_file,trace,1.3443,6.8,4.217,68.31,3.217
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_bash_c,trace,1.3731,6.73,5.414,64.18,4.034
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_go_compile_gin,trace,1.2398,6.31,2.297,69.19,1.971
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_cc1plus_fmt_os,trace,1.0516,6.29,0.868,73.15,0.862
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_cc1_redis_server,trace,1.0155,6.28,0.314,68.83,0.315
+m3d_10nm_pl_r128_c256_m1_d64,M3D,mix8_codex,mix,6.0974,6.69,222.92,415.92,36.914
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_mcp_git,trace,1.0325,6.27,0.921,70.22,0.916
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_interp_cell,trace,1.4367,6.33,4.396,60.38,3.187
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_rustc_semver,trace,1.481,6.46,8.979,80.89,6.156
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_as_small,trace,1.0478,6.44,1.289,83.93,1.236
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_pytest_termui,trace,1.0131,6.28,0.236,71.46,0.251
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_codex_sandbox,trace,3.0119,6.46,55.308,80.56,18.368
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_go_vet_small,trace,1.1932,6.53,2.546,74.66,2.267
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_podman_exec,trace,1.1212,6.38,3.035,86.23,2.736
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_py_sympy,trace,1.0153,6.29,0.517,76.19,0.523
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_deno_eval,trace,1.0549,6.33,1.962,78.4,1.87
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_conda_activate,trace,1.075,6.31,1.141,67.07,1.078
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_ld_small,trace,1.0303,6.4,0.995,147.87,0.966
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_node_eval,trace,1.0445,6.32,1.151,83.67,1.112
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_cc1_small,trace,1.0079,6.37,0.239,76.18,0.24
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_go_compile_small,trace,1.1566,6.42,2.31,74.31,2.109
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_wasm_python,trace,1.006,6.37,0.309,107.55,0.307
+m3d_10nm_pl_r128_c256_m1_d64,M3D,mix8_long,mix,,98.42,22.378,,
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_uv_tool_run,trace,1.1772,6.52,5.543,76.37,4.715
+m3d_10nm_pl_r128_c256_m1_d64,M3D,ag_u_git_status,trace,1.1926,6.54,4.377,64.6,3.723
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_grep_file,trace,1.3462,6.88,4.2,68.31,3.217
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_bash_c,trace,1.3745,6.48,5.388,64.18,4.034
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_go_compile_gin,trace,1.1906,15.24,2.26,69.19,1.971
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,mix8_codex,mix,5.3764,37.73,196.567,415.92,36.914
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_cc1plus_fmt_os,trace,1.0414,13.17,0.867,73.15,0.862
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_cc1_redis_server,trace,1.0109,20.95,0.315,68.83,0.315
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_as_small,trace,1.0462,7.38,1.287,83.93,1.236
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_mcp_git,trace,1.0263,15.67,0.924,70.22,0.916
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_rustc_semver,trace,1.4534,7.82,8.815,80.89,6.156
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_interp_cell,trace,1.4019,10.48,4.303,60.38,3.187
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_pytest_termui,trace,1.0101,19.99,0.244,71.46,0.251
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,mix8_long,mix,,38.75,21.275,,
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_go_vet_small,trace,1.183,7.6,2.513,74.66,2.267
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_git_status,trace,1.186,6.51,4.356,64.6,3.723
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_ld_small,trace,1.0297,6.55,0.994,147.87,0.966
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_podman_exec,trace,1.1107,9.94,3.015,86.23,2.736
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_codex_sandbox,trace,2.9635,7.1,54.438,80.56,18.368
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_py_sympy,trace,1.0121,17.78,0.518,76.19,0.523
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_node_eval,trace,1.0411,9.42,1.15,83.67,1.112
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_uv_tool_run,trace,1.1704,6.62,5.518,76.37,4.715
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_cc1_small,trace,1.0066,9.23,0.239,76.18,0.24
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_conda_activate,trace,1.0704,11.53,1.138,67.07,1.078
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_go_compile_small,trace,1.1382,8.18,2.291,74.31,2.109
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_deno_eval,trace,1.0506,8.94,1.958,78.4,1.87
+m3d_10nm_vbl_p256_c2048_t32_a4,M3D,ag_u_wasm_python,trace,1.0056,5.78,0.309,107.55,0.307
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_bash_c,trace,0.9772,42.91,3.828,64.18,4.034
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_grep_file,trace,0.8818,34.94,2.744,68.31,3.217
+m3d_vbl_p256_c512_t1_a4,M3D,ag_cc1_redis_server,trace,0.8463,559.34,0.266,68.83,0.315
+m3d_vbl_p256_c512_t1_a4,M3D,mix8_codex,mix,1.4833,210.55,54.318,415.92,36.914
+m3d_vbl_p256_c512_t1_a4,M3D,ag_cc1plus_fmt_os,trace,0.6735,363.96,0.573,73.15,0.862
+m3d_vbl_p256_c512_t1_a4,M3D,ag_go_compile_gin,trace,0.3663,496.68,0.72,69.19,1.971
+m3d_vbl_p256_c512_t1_a4,M3D,ag_rustc_semver,trace,0.6823,83.7,4.147,80.89,6.156
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_as_small,trace,0.9613,57.3,1.182,83.93,1.236
+m3d_vbl_p256_c512_t1_a4,M3D,ag_mcp_git,trace,0.8019,356.17,0.725,70.22,0.916
+m3d_vbl_p256_c512_t1_a4,M3D,ag_interp_cell,trace,0.48,240.16,1.486,60.38,3.187
+m3d_vbl_p256_c512_t1_a4,M3D,ag_pytest_termui,trace,0.8976,558.03,0.221,71.46,0.251
+m3d_vbl_p256_c512_t1_a4,M3D,mix8_long,mix,,244.51,10.776,,
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_codex_sandbox,trace,1.6106,51.33,29.592,80.56,18.368
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_go_compile_small,trace,0.5294,167.0,1.079,74.31,2.109
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_py_sympy,trace,0.8802,432.47,0.455,76.19,0.523
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_conda_activate,trace,0.7615,241.35,0.812,67.07,1.078
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_podman_exec,trace,0.7344,157.37,2.0,86.23,2.736
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_ld_small,trace,0.9844,84.29,0.951,147.87,0.966
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_deno_eval,trace,0.8704,134.94,1.625,78.4,1.87
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_uv_tool_run,trace,0.8552,54.94,4.03,76.37,4.715
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_git_status,trace,0.8689,55.6,3.192,64.6,3.723
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_node_eval,trace,0.8816,151.35,0.975,83.67,1.112
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_wasm_python,trace,0.9879,56.75,0.304,107.55,0.307
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_cc1_small,trace,0.9438,180.73,0.225,76.18,0.24
+m3d_vbl_p256_c512_t1_a4,M3D,ag_u_go_vet_small,trace,0.654,113.55,1.402,74.66,2.267

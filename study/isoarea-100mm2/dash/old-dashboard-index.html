@@ -1,0 +1,291 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .iso { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .iso h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .iso h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .iso .lede { color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; max-width: 70ch; }
+  .iso .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: 0 0 var(--cds-gap-sm); max-width: 80ch; }
+  .iso .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .iso .card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .iso .tile .lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .iso .tile .val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+  .iso .tile .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .iso .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-md); }
+  .iso .chart { position: relative; min-height: 300px; }
+  .iso .chart svg { display: block; width: 100%; }
+  .iso .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .iso .legend { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); flex-wrap: wrap; }
+  .iso .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+  .iso .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .iso .scroll { overflow-x: auto; }
+  .iso table { border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; width: 100%; }
+  .iso th, .iso td { padding: 4px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+  .iso th:first-child, .iso td:first-child, .iso th:nth-child(2), .iso td:nth-child(2) { text-align: left; }
+  .iso th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .iso .heat { min-height: 360px; }
+  .iso .sum { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--cds-gap-xs); max-width: 95ch; line-height: 1.45; }
+  .iso .sum b { font-weight: var(--cds-font-weight-medium); }
+  .iso .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+  .iso .grid3 h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+</style>
+<div class="iso">
+  <header id="top">
+    <h1>Iso-area main memory: 100 mm² stacked on the CPU</h1>
+    <p class="lede"><span data-draw="takeaway" class="dash-skeleton">—</span></p>
+    <p class="note">Speedup is against DDR5-4800 main memory. Single-core numbers are a geomean over all 23 agentic traces, which every design has now finished. The 8-core mixes are still running.</p>
+  </header>
+
+  <section class="card" id="summary">
+    <h2>What the results say so far</h2>
+    <ul class="sum">
+      <li><b>For one agent, latency decides everything.</b> The 13 designs with 6–19 ns access latency all get 1.13–1.18×. The two with 142–168 ns latency are slower than DDR5 (0.76–0.80×).</li>
+      <li><b>Bit density and bandwidth density make no visible difference yet.</b> Across the fast designs, capacity varies about 30× and peak bandwidth about 50,000×, yet speedup moves by less than 0.05×. A single trace uses a median 2.3 GB/s, and the weakest design offers about 4 TB/s.</li>
+      <li><b>The gain depends on the workload more than on the design.</b> Memory-heavy tools gain 1.3–3× (<code>codex_sandbox</code>, <code>rustc</code>, the Python interpreter, <code>grep</code>). About half the traces use under 1 GB/s and gain 5% or less.</li>
+      <li><b>Under contention, the gap grows and the designs start to separate.</b> Eight copies of the codex sandbox saturate DDR5 (416 ns latency), so fast stacked designs reach 6.1×. One TSV design queues up to 61 ns and drops to 4.2×. The slow designs reach only 1.5–2.5×.</li>
+      <li><b>Why density barely shows:</b> the simulator assumes the whole working set fits in the stacked memory. Each trace is also a single short process, and at most 8 cores run, so bandwidth is never stressed. Next steps are to model capacity (pages spilling to DDR5 or CXL) and to run more agents per chip.</li>
+      <li><b>Caveats:</b> the DDR5 baseline for <code>mix8_long</code> crashed, so that mix has no speedups yet, and its latencies look suspicious until the crash is fixed. <code>mix8_tools_a</code> and <code>mix8_tools_b</code> are partly done.</li>
+    </ul>
+  </section>
+
+  <section id="progress" class="tiles">
+    <div class="card tile"><div class="lab">Single-core trace runs done</div><div class="val"><span data-draw="t_ok" data-source="progress" data-field="traces_ok" data-row="0" class="dash-skeleton">—</span></div><div class="sub">of <span data-draw="t_tot" data-source="progress" data-field="traces_total" data-row="0">—</span>, including DDR5 baselines</div></div>
+    <div class="card tile"><div class="lab">8-core mix runs done</div><div class="val"><span data-draw="m_ok" data-source="progress" data-field="mixes_ok" data-row="0" class="dash-skeleton">—</span></div><div class="sub">of <span data-draw="m_tot" data-source="progress" data-field="mixes_total" data-row="0">—</span>, including DDR5 baselines</div></div>
+    <div class="card tile"><div class="lab">Traces every design has done</div><div class="val"><span data-draw="common" data-source="progress" data-field="common_traces" data-row="0" class="dash-skeleton">—</span></div><div class="sub">of 23: the set behind each speedup below</div></div>
+    <div class="card tile"><div class="lab">Failed runs</div><div class="val"><span data-draw="failed" data-source="progress" data-field="failed" data-row="0" class="dash-skeleton">—</span></div><div class="sub">as of <span data-draw="asof" data-source="progress" data-field="as_of" data-row="0">—</span></div></div>
+  </section>
+
+  <div class="legend" id="legend">
+    <span><i class="sw" data-tech="TSV"></i>TSV</span>
+    <span><i class="sw" data-tech="HB"></i>Hybrid bond</span>
+    <span><i class="sw" data-tech="M3D"></i>Monolithic 3D</span>
+  </div>
+
+  <section class="grid2">
+    <div class="card" id="bit-density">
+      <h2>Speedup vs bit density</h2>
+      <p class="note">Capacity that fits in 100 mm², per mm² (log scale).</p>
+      <div class="chart" data-draw="sc_bit" data-source="designs"></div>
+    </div>
+    <div class="card" id="bw-density">
+      <h2>Speedup vs bandwidth density</h2>
+      <p class="note">Peak array bandwidth per mm² as simulated (log scale). Even the lowest is about 50× DDR5's 76.8 GB/s.</p>
+      <div class="chart" data-draw="sc_bw" data-source="designs"></div>
+    </div>
+    <div class="card" id="latency">
+      <h2>Speedup vs memory access latency</h2>
+      <p class="note">Mean DRAM access latency seen by the traces, in ns (log scale). DDR5 is about 70–80 ns.</p>
+      <div class="chart" data-draw="sc_lat" data-source="designs"></div>
+    </div>
+    <div class="card" id="traffic">
+      <h2>Speedup vs how hard the trace uses memory</h2>
+      <p class="note">One dot per design and trace. x is the trace's DDR5 traffic (GB/s, log scale). The dots well below 1× are the two slow designs.</p>
+      <div class="chart" data-draw="sc_traffic" data-source="cells"></div>
+    </div>
+  </section>
+
+  <section class="card" id="mixes">
+    <h2>8-core mixes: speedup per design, one panel per mix</h2>
+    <p class="note">Geomean over the 8 cores of each core's instruction rate against DDR5 running the same mix. The label gives DDR5's latency and traffic in that mix. Designs that haven't finished a mix are left out.</p>
+    <div class="grid3">
+      <div><h3>mix8_codex: 8 copies of the codex sandbox</h3><div class="chart" data-draw="mix_codex" data-source="cells"></div></div>
+      <div><h3>mix8_tools_a: 8 mid-size tools</h3><div class="chart" data-draw="mix_tools_a" data-source="cells"></div></div>
+      <div><h3>mix8_tools_b: 8 short tools</h3><div class="chart" data-draw="mix_tools_b" data-source="cells"></div></div>
+    </div>
+    <p class="note" style="margin-top:var(--cds-gap-sm)">mix8_long (the 8 longest compiler and interpreter traces) is left out: its DDR5 baseline crashed and is being rerun.</p>
+  </section>
+
+  <section class="card" id="heatmap">
+    <h2>Speedup per design and trace</h2>
+    <p class="note">Blank cells are still queued or running.</p>
+    <div class="scroll"><div class="chart heat" data-draw="heat" data-source="cells"></div></div>
+  </section>
+
+  <section class="card" id="table">
+    <h2>Designs</h2>
+    <div class="scroll">
+      <table data-source="designs" data-row-key="design">
+        <thead><tr>
+          <th data-field="design">Design</th><th data-field="tech">Tech</th>
+          <th data-field="capacity_gb">Capacity (GB)</th><th data-field="bit_density_gb_mm2">GB/mm²</th>
+          <th data-field="peak_bw_tbs">Peak BW (TB/s)</th><th data-field="lat_ns">Latency (ns)</th>
+          <th data-field="n_traces">Traces done</th><th data-field="speedup_common">Speedup (common)</th>
+          <th data-field="speedup_all">Speedup (all done)</th><th data-field="mem_power_w">Memory power (W)</th>
+          <th data-field="n_mixes">Mixes done</th>
+        </tr></thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script>
+  window.ISO = (() => {
+    const TECHS = ['TSV', 'HB', 'M3D'];
+    const color = (t) => dash.colors[TECHS.indexOf(t)] || 'var(--cds-chart-muted)';
+    const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+    const rows = (id) => { const d = dash.data(id); return d.status === 'ok' ? d : null; };
+    const fmt = (v, p) => (v === null ? '–' : d3.format(p)(v));
+    return { TECHS, color, num, rows, fmt };
+  })();
+  document.querySelectorAll('#legend .sw').forEach((el) => { el.style.background = ISO.color(el.dataset.tech); });
+
+  dash.draw('takeaway', (el) => {
+    const d = ISO.rows('designs');
+    if (!d) { el.textContent = '—'; el.classList.toggle('dash-skeleton', dash.data('designs').status === 'loading'); return; }
+    el.classList.remove('dash-skeleton');
+    const r = d.data.filter((x) => ISO.num(x.speedup_common) !== null).sort((a, b) => b.speedup_common - a.speedup_common);
+    if (!r.length) { el.textContent = 'No design has finished a trace yet.'; return; }
+    const fast = r.filter((x) => +x.speedup_common >= 1);
+    el.textContent = `${fast.length} of ${r.length} designs beat DDR5, from ${d3.format('.2f')(d3.min(fast, (x) => +x.speedup_common))}× to ${d3.format('.2f')(r[0].speedup_common)}× (${r[0].design}). ` +
+      `Speedup follows access latency, not bit or bandwidth density: every design has far more bandwidth than these traces use.` +
+      (r.length > fast.length ? ` ${r.length - fast.length} slow-access design${r.length - fast.length > 1 ? 's are' : ' is'} slower than DDR5.` : '');
+  });
+
+  const tileDraw = (name, field) => dash.draw(name, (el) => {
+    const d = ISO.rows('progress');
+    if (!d) { el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    el.textContent = d.data[0][field];
+  });
+  [['t_ok', 'traces_ok'], ['t_tot', 'traces_total'], ['m_ok', 'mixes_ok'], ['m_tot', 'mixes_total'],
+   ['common', 'common_traces'], ['failed', 'failed'], ['asof', 'as_of']].forEach(([n, f]) => tileDraw(n, f));
+
+  function scatter(el, xField, xLabel, xFmt) {
+    const d = ISO.rows('designs');
+    el.replaceChildren();
+    if (!d) { el.textContent = dash.data('designs').status === 'error' ? 'Could not load the design data.' : '—'; return; }
+    const pts = d.data.filter((r) => ISO.num(r.speedup_common) !== null && ISO.num(r[xField]) > 0);
+    const W = el.clientWidth || 360, H = 300, m = { l: 44, r: 12, t: 10, b: 40 };
+    const x = d3.scaleLog().domain(d3.extent(pts, (r) => +r[xField])).nice().range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([Math.min(0.9, d3.min(pts, (r) => +r.speedup_common) - 0.05), d3.max(pts, (r) => +r.speedup_common) + 0.05]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', `Speedup over DDR5 against ${xLabel}, one dot per design`);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90)), xFmt))
+      .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v.toFixed(1) + '×'))
+      .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(1)).attr('y2', y(1))
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', W - m.r).attr('y', y(1) - 4).attr('text-anchor', 'end').text('DDR5');
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text(xLabel);
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (r) => x(+r[xField])).attr('cy', (r) => y(+r.speedup_common)).attr('r', 6)
+      .style('fill', (r) => ISO.color(r.tech)).style('fill-opacity', 0.85).style('stroke', 'var(--color-bg)')
+      .on('pointerenter pointermove', (ev, r) => {
+        const [px, py] = d3.pointer(ev, el);
+        tip.style('display', null).style('left', Math.min(px + 10, W - 230) + 'px').style('top', (py - 10) + 'px')
+          .text(`${r.design}: ${(+r.speedup_common).toFixed(3)}×, ${xLabel.split(' (')[0]} ${d3.format(xFmt)(+r[xField])}, ${r.n_traces} traces`);
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  }
+  dash.draw('sc_bit', (el) => scatter(el, 'bit_density_gb_mm2', 'Bit density (GB/mm²)', '.2~g'));
+  dash.draw('sc_bw', (el) => scatter(el, 'bw_density_tbs_mm2', 'Bandwidth density (TB/s per mm²)', '.2~g'));
+  dash.draw('sc_lat', (el) => scatter(el, 'lat_ns', 'Memory access latency (ns)', '.2~g'));
+
+  dash.draw('sc_traffic', (el) => {
+    const d = ISO.rows('cells');
+    el.replaceChildren();
+    if (!d) { el.textContent = '—'; return; }
+    const pts = d.data.filter((c) => c.kind === 'trace' && ISO.num(c.speedup) !== null && ISO.num(c.ddr5_gbs) > 0);
+    const W = el.clientWidth || 360, H = 300, m = { l: 44, r: 12, t: 10, b: 40 };
+    const x = d3.scaleLog().domain(d3.extent(pts, (c) => +c.ddr5_gbs)).nice().range([m.l, W - m.r]);
+    const y = d3.scaleLog().domain([d3.min(pts, (c) => +c.speedup) * 0.95, d3.max(pts, (c) => +c.speedup) * 1.05]).range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Speedup over DDR5 against the trace DDR5 traffic, one dot per design and trace');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90)), '.2~g'))
+      .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0.4, 0.5, 0.7, 1, 1.5, 2, 3]).tickFormat((v) => v + '×'))
+      .call((g) => g.selectAll('line,path').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(1)).attr('y2', y(1))
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').text('Trace traffic on DDR5 (GB/s)');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (c) => x(+c.ddr5_gbs)).attr('cy', (c) => y(+c.speedup)).attr('r', 4)
+      .style('fill', (c) => ISO.color(c.tech)).style('fill-opacity', 0.7).style('stroke', 'var(--color-bg)')
+      .on('pointerenter pointermove', (ev, c) => {
+        const [px, py] = d3.pointer(ev, el);
+        tip.style('display', null).style('left', Math.min(px + 10, W - 260) + 'px').style('top', (py - 10) + 'px')
+          .text(`${c.workload.replace(/^ag_/, '')} on ${c.design}: ${(+c.speedup).toFixed(2)}×, DDR5 ${(+c.ddr5_gbs).toFixed(2)} GB/s`);
+      })
+      .on('pointerleave', () => tip.style('display', 'none'));
+  });
+
+  function mixBars(el, mix) {
+    const d = ISO.rows('cells');
+    el.replaceChildren();
+    if (!d) { el.textContent = '—'; return; }
+    const r = d.data.filter((c) => c.workload === mix && ISO.num(c.speedup) !== null).sort((a, b) => b.speedup - a.speedup);
+    if (!r.length) { el.textContent = 'No design has finished this mix yet.'; return; }
+    const W = el.clientWidth || 320, bh = 20, m = { l: 4, r: 44, t: 22, b: 2 }, H = m.t + m.b + r.length * bh;
+    const x = d3.scaleLinear().domain([0, Math.max(1, d3.max(r, (v) => +v.speedup))]).range([m.l, W - m.r]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${mix} speedup per design`);
+    svg.append('text').attr('x', m.l).attr('y', 12).text(`DDR5 in this mix: ${(+r[0].ddr5_lat_ns).toFixed(0)} ns, ${(+r[0].ddr5_gbs).toFixed(0)} GB/s`);
+    svg.append('line').attr('x1', x(1)).attr('x2', x(1)).attr('y1', m.t - 2).attr('y2', H)
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 3');
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    const g = svg.selectAll('g.b').data(r).join('g').attr('class', 'b').attr('transform', (v, i) => `translate(0,${m.t + i * bh})`);
+    g.append('rect').attr('x', m.l).attr('y', 2).attr('height', bh - 4).attr('width', (v) => x(+v.speedup) - m.l)
+      .style('fill', (v) => ISO.color(v.tech)).style('fill-opacity', 0.35);
+    g.append('text').attr('x', m.l + 4).attr('y', bh / 2 + 4).text((v) => v.design).style('fill', 'var(--color-fg)').style('font-size', '10px');
+    g.append('text').attr('x', (v) => x(+v.speedup) + 4).attr('y', bh / 2 + 4).text((v) => (+v.speedup).toFixed(2) + '×');
+    g.on('pointerenter pointermove', (ev, v) => {
+      const [px, py] = d3.pointer(ev, el);
+      tip.style('display', null).style('left', Math.min(px + 10, W - 240) + 'px').style('top', (py - 10) + 'px')
+        .text(`${v.design}: ${(+v.speedup).toFixed(3)}×, ${(+v.lat_ns).toFixed(1)} ns, ${(+v.gbs).toFixed(0)} GB/s`);
+    }).on('pointerleave', () => tip.style('display', 'none'));
+  }
+  dash.draw('mix_codex', (el) => mixBars(el, 'mix8_codex'));
+  dash.draw('mix_tools_a', (el) => mixBars(el, 'mix8_tools_a'));
+  dash.draw('mix_tools_b', (el) => mixBars(el, 'mix8_tools_b'));
+
+  dash.draw('heat', (el) => {
+    const d = ISO.rows('cells'), ds = ISO.rows('designs');
+    el.replaceChildren();
+    if (!d || !ds) { el.textContent = '—'; return; }
+    const cells = d.data.filter((c) => c.kind === 'trace' && ISO.num(c.speedup) !== null);
+    const designs = ds.data.map((r) => r.design);
+    const traces = [...new Set(cells.map((c) => c.workload))].sort();
+    const cw = 34, ch = 20, ml = 300, mt = 110;
+    const W = ml + traces.length * cw + 10, H = mt + designs.length * ch + 4;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).style('width', W + 'px').style('max-width', 'none')
+      .attr('role', 'img').attr('aria-label', 'Heatmap of speedup per design and trace');
+    const col = d3.scaleDiverging([0.5, 1, 1.5], (t) => d3.interpolateRdBu(t)).clamp(true);
+    const idx = new Map(cells.map((c) => [c.design + '|' + c.workload, c]));
+    svg.append('g').selectAll('text').data(traces).join('text')
+      .attr('transform', (t, i) => `translate(${ml + i * cw + cw / 2},${mt - 6}) rotate(-60)`).text((t) => t.replace(/^ag_/, ''));
+    svg.append('g').selectAll('text').data(designs).join('text')
+      .attr('x', ml - 6).attr('y', (t, i) => mt + i * ch + ch / 2 + 4).attr('text-anchor', 'end').text((t) => t);
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    designs.forEach((ds_, j) => traces.forEach((t, i) => {
+      const c = idx.get(ds_ + '|' + t);
+      if (!c) return;
+      const g = svg.append('g').attr('transform', `translate(${ml + i * cw},${mt + j * ch})`);
+      g.append('rect').attr('width', cw - 2).attr('height', ch - 2).attr('rx', 2).style('fill', col(+c.speedup));
+      g.append('text').attr('x', (cw - 2) / 2).attr('y', ch / 2 + 3).attr('text-anchor', 'middle')
+        .style('fill', Math.abs(+c.speedup - 1) > 0.3 ? '#fff' : '#222').style('font-size', '9px').text((+c.speedup).toFixed(2));
+      g.on('pointerenter pointermove', (ev) => {
+        const [px, py] = d3.pointer(ev, el);
+        tip.style('display', null).style('left', (px + 12) + 'px').style('top', (py - 10) + 'px')
+          .text(`${ds_} · ${t}: ${(+c.speedup).toFixed(3)}×, ${(+c.lat_ns).toFixed(1)} ns, ${(+c.gbs).toFixed(2)} GB/s`);
+      }).on('pointerleave', () => tip.style('display', 'none'));
+    }));
+  });
+
+  dash.draw('table', (tb) => {
+    const d = ISO.rows('designs');
+    tb.replaceChildren();
+    if (!d) return;
+    const f = ISO.fmt, n = ISO.num;
+    const cols = [['design', (v) => v], ['tech', (v) => v], ['capacity_gb', (v) => f(n(v), ',.1f')],
+      ['bit_density_gb_mm2', (v) => f(n(v), '.3~g')], ['peak_bw_tbs', (v) => f(n(v), ',.0f')], ['lat_ns', (v) => f(n(v), '.1f')],
+      ['n_traces', (v) => v], ['speedup_common', (v) => f(n(v), '.3f')], ['speedup_all', (v) => f(n(v), '.3f')],
+      ['mem_power_w', (v) => f(n(v), '.1f')], ['n_mixes', (v) => v]];
+    d.data.forEach((r) => {
+      const tr = document.createElement('tr');
+      cols.forEach(([k, fn]) => { const td = document.createElement('td'); td.textContent = fn(r[k]); tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+  });
+</script>

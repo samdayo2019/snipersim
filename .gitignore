@@ -81,3 +81,13 @@ testing/test_results/
 mimicos/build/
 pin-tool-log.txt
 sift/recorder/obj-intel64/
+
+# The 3D memory study (AGENTS.md): docs/ holds its standards; study/ keeps each sweep's
+# definition and summaries in git, its job directories and logs out.
+!/docs/
+/study/*/*/
+!/study/*/dash/
+/study/*/*.log
+/study/**/__pycache__/
+a.out
+.sift_done
