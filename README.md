@@ -48,6 +48,10 @@ In the current environment, both the fast-forward and detailed runs complete
 and generate output successfully with the baseline address-translation
 configuration.
 
+To simulate 3D and emerging memories modeled with memory3d
+(`repos/memory3d`) as main memory or as the L3 cache, see
+[README.memory3d.md](README.memory3d.md).
+
 ## Publications
 
 If you are using Sniper, please let us know by posting a message on
