@@ -1,3 +1,5 @@
+#include <cstdlib>
+#include <cstring>
 #include "trace_thread.h"
 #include "trace_manager.h"
 #include "simulator.h"
@@ -39,6 +41,13 @@
 // ---------------------------------------------------------------------------
 static void pinTraceThreadToCPU(int thread_id)
 {
+   // Opt-in: the CPUs available here are those of the creating thread, which
+   // is already pinned, so every trace thread lands on the same host CPU. That
+   // serializes parallel simulations (all of them share host CPU 0).
+   const char *pin = getenv("SNIPER_PIN_TRACE_THREADS");
+   if (!pin || strcmp(pin, "1") != 0)
+      return;
+
    cpu_set_t available;
    CPU_ZERO(&available);
    if (sched_getaffinity(0, sizeof(available), &available) != 0)
@@ -326,6 +335,7 @@ uint64_t TraceThread::handleSyscallFunc(uint16_t syscall_number, const uint8_t *
       unblock();
    }
 
+   waitForCore();
    LOG_ASSERT_ERROR(m_thread->getCore(), "Cannot execute while not on a core");
    uint64_t ret = 0;
 
@@ -400,6 +410,7 @@ bool TraceThread::handleEmuFunc(Sift::EmuType type, Sift::EmuRequest &req, Sift:
       unblock();
    }
 
+   waitForCore();
    LOG_ASSERT_ERROR(m_thread->getCore(), "Cannot execute while not on a core");
 
    switch(type)
@@ -671,6 +682,7 @@ Sift::Mode TraceThread::handleInstructionCountFunc(uint32_t icount)
       unblock();
    }
 
+   waitForCore();
    Core *core = m_thread->getCore();
    LOG_ASSERT_ERROR(core, "We cannot execute instructions while not on a core");
    SubsecondTime time = core->getPerformanceModel()->getElapsedTime();
@@ -1151,6 +1163,19 @@ void TraceThread::addChampSimMemoryInfo(DynamicInstruction *dynins, UInt64 mem_a
          op_type,
          0,
          HitWhere::UNKNOWN);
+   }
+}
+
+void TraceThread::waitForCore()
+{
+   // With more threads than cores, the scheduler can take our core away
+   // between two SIFT records (e.g. while fast-forwarding, which reports
+   // instruction counts only). Wait until we are scheduled again, as
+   // unblock() does after a system call.
+   if (!m_thread->getCore())
+   {
+      SubsecondTime time = Sim()->getClockSkewMinimizationServer()->getGlobalTime(true /*upper_bound*/);
+      m_thread->reschedule(time, NULL);
    }
 }
 
