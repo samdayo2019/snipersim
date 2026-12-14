@@ -37,6 +37,7 @@ private:
    // Performance Counters
    UInt64 m_total_requests;
    UInt64 m_total_requests_using_analytical_model;
+      UInt64 m_total_requests_bad_time;
 
    void updateQueueUtilization(SubsecondTime processing_time);
    void updateAverageDelay(SubsecondTime queue_delay);

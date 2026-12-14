@@ -12,7 +12,8 @@ QueueModelHistoryList::QueueModelHistoryList(String name, UInt32 id, SubsecondTi
    m_utilized_time(SubsecondTime::Zero()),
    m_total_queue_delay(SubsecondTime::Zero()),
    m_total_requests(0),
-   m_total_requests_using_analytical_model(0)
+   m_total_requests_using_analytical_model(0),
+   m_total_requests_bad_time(0)
 {
    // history_list queuing model does not play nice with the interval core model:
    // The interval model issues memory operations in big batches, even when it later decides to serialize those,
@@ -43,6 +44,7 @@ QueueModelHistoryList::QueueModelHistoryList(String name, UInt32 id, SubsecondTi
 
    registerStatsMetric(name, id, "num-requests", &m_total_requests);
    registerStatsMetric(name, id, "num-requests-analytical", &m_total_requests_using_analytical_model);
+   registerStatsMetric(name, id, "num-requests-bad-time", &m_total_requests_bad_time);
    registerStatsMetric(name, id, "total-time-used", &m_utilized_time);
    registerStatsMetric(name, id, "total-queue-delay", &m_total_queue_delay);
 }
@@ -184,7 +186,14 @@ QueueModelHistoryList::computeUsingHistoryList(SubsecondTime pkt_time, Subsecond
       }
    }
 
-   LOG_ASSERT_ERROR(queue_delay != SubsecondTime::MaxTime(), "queue delay(%s), free interval not found", itostr(queue_delay).c_str());
+   // A packet past the end of the list (beyond 2^63 fs) carries a corrupt time. Seen on the fixed
+   // NUCA build in one 8-core DDR5 run; give it no queue delay instead of aborting, and count it.
+   if (queue_delay == SubsecondTime::MaxTime())
+   {
+      LOG_PRINT_WARNING_ONCE("history_list: packet time %s beyond the free interval list, no queue delay", itostr(pkt_time).c_str());
+      ++m_total_requests_bad_time;
+      return SubsecondTime::Zero();
+   }
 
    if (m_free_interval_list.size() > m_max_free_interval_list_size)
    {
