@@ -5,6 +5,21 @@ few plain sentences indented under it: what changed, why, and what it was measur
 recording something tried and reverted is the most useful kind. No tables of results; name the run
 directory that holds them. Pending work is reports/.
 
+2026-12-14  REFERENCE SET
+
+    study/refset/ reruns ag_u_git_status on 1 core and codex_sandbox on 64 cores (32M + 32M),
+    each on DDR5 and tsv_16384k_ea9b4d7e_h_tree_bottom, one at a time on CPUs 96-111, and
+    refcheck.py compares them with saved/. Single-core jobs repeat exactly (0 of 2489 and 0 of
+    3629 statistics moved on a rerun). The design's per-statistic spread for multi-core jobs
+    (range of 10 runs widened by half) failed a hold-out: a run of unchanged code moved 79 and 841
+    statistics beyond it; per-core and rare statistics move between identical runs, and even
+    summed over cores some of 2,640 statistics falls out at 6 sd. Multi-core jobs are now checked
+    on 14 headline statistics summed over cores, each within a 99.9% prediction interval
+    (owner, 2026-12-14); leave-one-out over 11 runs moved none. 64-core global.time varies 0.58%
+    (stacked) and 1.05% (ddr5x8) sd run to run. The 8-core job (41M + 41M) measured an empty
+    window and is out until P0.10 (reports/009). One of 20 64-core runs crashed after its ROI
+    (reports/008); runs are in study/refset/runs/.
+
 2026-12-14  ONE TREE, BUILT IN PLACE ON RSGVM19
 
     snipersim-l3fix is now the only tree: el8/env.sh and the portable sift/Makefile moved in from

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reference set (docs/running REFERENCE SET, reports/006): short jobs rerun after every change and
+# Reference set (docs/running REFERENCE SET): short jobs rerun after every change and
 # compared with saved/ by refcheck.py. One job at a time on CPUs 96-111 (reports/007).
 # Usage: run.sh plan|run|collect [RUN]   RUN names the copy under runs/ (default: current).
 #        PART=traces|loads limits it to one part; ONLY="codex_n64_ref" to some workloads.

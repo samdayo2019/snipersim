@@ -1,25 +1,41 @@
 #!/usr/bin/env python3
-"""Compare a reference-set run with saved/ (docs/running REFERENCE SET, reports/006).
+"""Compare a reference-set run with saved/ (docs/running REFERENCE SET).
 
-  refcheck.py [RUN]            compare runs/RUN (default current) with saved/; exit 1 on a mark
+  refcheck.py [RUN...]         compare runs/RUN (default current) with saved/; exit 1 on a mark.
+                               Several runs: each single-core job is checked in each, and each
+                               multi-core job by its mean over them.
   refcheck.py --save [RUN]     write saved/ from runs/RUN
-  refcheck.py --spread RUN...  write spread/ from several runs of the multi-core jobs
+  refcheck.py --spread RUN...  write spread/ from 9 or more runs of the multi-core jobs
 
 Every statistic is a roi-begin to roi-end delta read with sniper_lib, the reads collect makes.
-A single-core job must match saved/ exactly; a multi-core job may move each statistic by its
-spread, the range over the spread runs widened by half again (reports/007). Wall-clock
-statistics are left out.
+A single-core job must match saved/ exactly. A multi-core job is checked on HEADLINE, each summed
+over cores: the mean of m new runs must lie within t(n-1, 0.9995) * sd * sqrt(1/m + 1/n) of the
+mean of the n spread runs, a 99.9% prediction interval. Its other statistics are printed when
+they leave the spread runs' range, for reading only: per-core and rare statistics move between
+identical runs (docs/changelog 2026-12-14 REFERENCE SET). Wall-clock statistics are left out.
 """
 
 import glob
 import json
 import os
 import re
+import statistics
 import sys
 
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(D, '..', '..', 'tools'))
 import sniper_lib  # noqa: E402
+
+# Multi-core jobs are checked on these, each summed over cores (owner, 2026-12-14).
+HEADLINE = ['global.time', 'performance_model.instruction_count',
+            'L1-D.load-misses-data', 'L1-D.store-misses-data',
+            'L2.load-misses-data', 'L2.store-misses-data',
+            'nuca-cache.read-misses', 'nuca-cache.write-misses',
+            'dram.reads', 'dram.writes', 'dram.total-access-latency',
+            'network.shmem-1.mesh.packets-in', 'network.shmem-1.mesh.total-delay',
+            'network.shmem-1.mesh.contention-delay']
+# Two-sided 99.9% Student t, by degrees of freedom.
+T999 = {8: 5.041, 9: 4.781, 10: 4.587, 11: 4.437, 12: 4.318, 13: 4.221, 14: 4.140}
 
 # Host wall-clock and memory: they differ between identical runs.
 WALL = re.compile(r'walltime|ipstotal|ipscore|^vmem$')
@@ -88,52 +104,108 @@ def save(run):
     print('saved', name)
 
 
+def summed(st):
+  """Per-core values summed over cores: name[i] -> name."""
+  out = {}
+  for k, v in st.items():
+    base = re.sub(r'\[\d+\]$', '', k)
+    out[base] = out.get(base, 0.0) + v
+  return out
+
+
 def spread(runs):
   per_job = {}
   for run in runs:
     for name, jobdir in read_run(run).items():
-      st = read_job(jobdir)
-      if st['ncores'] > 1:
-        per_job.setdefault(name, []).append(st)
+      try:
+        st = read_job(jobdir)
+      except Refused as e:  # a crashed run gives no spread sample (reports/008)
+        print('%-70s %s REFUSED: %s' % (name, run, e))
+        continue
+      if st['ncores'] > 1 and load('saved', name) is not None:
+        per_job.setdefault(name, []).append(summed(st))
   for name, sts in per_job.items():
+    n = len(sts)
+    if n - 1 not in T999:
+      sys.exit('%s: %d good runs; the spread needs 9 to 15' % (name, n))
     keys = set.intersection(*(set(s) for s in sts))
-    dump('spread', name, {k: 1.5 * (max(s[k] for s in sts) - min(s[k] for s in sts)) for k in keys})
-    print('spread', name, len(sts), 'runs')
+    missing = [h for h in HEADLINE if h not in keys]
+    if missing:
+      sys.exit('%s: no statistic %s' % (name, ', '.join(missing)))
+    stats = {}
+    for k in keys:
+      vals = [s[k] for s in sts]
+      stats[k] = {'mean': statistics.mean(vals), 'sd': statistics.stdev(vals),
+                  'min': min(vals), 'max': max(vals)}
+    dump('spread', name, {'n': n, 'stats': stats})
+    print('spread', name, n, 'runs')
 
 
-def compare(run):
+def check_single(name, old, new):
+  bad = [(k, old.get(k), new.get(k)) for k in sorted(set(old) | set(new)) if old.get(k) != new.get(k)]
+  t_old, t_new = old['global.time'], new['global.time']
+  print('%-70s single  global.time %+.4f%%  %d of %d statistics moved' % (
+    name, 100 * (t_new - t_old) / t_old, len(bad), len(old)))
+  for k, a, b in bad[:10]:
+    print('    %-60s %s -> %s' % (k, a, b))
+  return bool(bad)
+
+
+def check_multi(name, sp, news):
+  n, m, ref = sp['n'], len(news), sp['stats']
+  factor = T999[n - 1] * (1.0 / m + 1.0 / n) ** 0.5
+  mean = {k: statistics.mean(s[k] for s in news) for k in set.intersection(*(set(s) for s in news))}
+  bad, lines = [], []
+  for h in HEADLINE:
+    if h not in mean:
+      bad.append(h)
+      lines.append('    %-48s missing' % h)
+      continue
+    r = ref[h]
+    z = (mean[h] - r['mean']) / r['sd'] if r['sd'] else (0.0 if mean[h] == r['mean'] else float('inf'))
+    if abs(z) > factor:
+      bad.append(h)
+    lines.append('    %-48s %+8.3f%%  %+6.2f sd%s' % (
+      h, 100 * (mean[h] - r['mean']) / r['mean'] if r['mean'] else 0.0, z, '  MOVED' if abs(z) > factor else ''))
+  outside = [k for k in sorted(ref) if k in mean and k not in HEADLINE
+             and not ref[k]['min'] <= mean[k] <= ref[k]['max']]
+  print('%-70s multi   %d run(s) vs %d, limit %.2f sd: %d of %d headline statistics moved; '
+        '%d other statistics outside the spread runs\' range (not checked)' % (
+          name, m, n, factor, len(bad), len(HEADLINE), len(outside)))
+  print('\n'.join(lines))
+  return bool(bad)
+
+
+def compare(runs):
   marked = 0
-  for name, jobdir in read_run(run).items():
+  jobs = {}
+  for run in runs:
+    for name, jobdir in read_run(run).items():
+      jobs.setdefault(name, []).append((run, jobdir))
+  for name, entries in sorted(jobs.items()):
     old = load('saved', name)
     if old is None:
       print('%-70s NO SAVED RUN' % name)
       marked += 1
       continue
-    try:
-      new = read_job(jobdir)
-    except Refused as e:
-      print('%-70s REFUSED: %s' % (name, e))
-      marked += 1
+    news = []
+    for run, jobdir in entries:
+      try:
+        news.append(read_job(jobdir))
+      except Refused as e:
+        print('%-70s %s REFUSED: %s' % (name, run, e))
+        marked += 1
+    if not news:
       continue
-    multi = old['ncores'] > 1
-    allow = load('spread', name) if multi else {}
-    if multi and allow is None:
+    if old['ncores'] == 1:
+      marked += sum(check_single(name, old, new) for new in news)
+      continue
+    sp = load('spread', name)
+    if sp is None:
       print('%-70s NO SPREAD (multi-core)' % name)
       marked += 1
       continue
-    bad = []
-    for k in sorted(set(old) | set(new)):
-      if k not in old or k not in new:
-        bad.append((k, old.get(k), new.get(k)))
-      elif abs(new[k] - old[k]) > allow.get(k, 0.0):
-        bad.append((k, old[k], new[k]))
-    t_old, t_new = old['global.time'], new['global.time']
-    print('%-70s %s  global.time %+.4f%%  %d of %d statistics moved%s' % (
-      name, 'multi ' if multi else 'single', 100 * (t_new - t_old) / t_old, len(bad), len(old),
-      ' beyond spread' if multi else ''))
-    for k, a, b in bad[:10]:
-      print('    %-60s %s -> %s' % (k, a, b))
-    marked += bool(bad)
+    marked += check_multi(name, sp, [summed(new) for new in news])
   return marked
 
 
@@ -146,7 +218,7 @@ def main():
       sys.exit('--spread needs at least two runs')
     spread(args[1:])
   else:
-    sys.exit(1 if compare(args[0] if args else 'current') else 0)
+    sys.exit(1 if compare(args or ['current']) else 0)
 
 
 if __name__ == '__main__':

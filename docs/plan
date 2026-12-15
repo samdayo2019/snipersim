@@ -46,8 +46,9 @@ THE STEPS
           AGENTS.md, CLAUDE.md, docs/, reports/. A detour taken at P0.1, whose code edit began
           with no design review; that edit is reverted until it goes through docs/review.
           S1a  DONE  Write the standards files.
-          S1b  NOW   Build the reference set (docs/running REFERENCE SET). Design: reports/006,
-                     approved by the owner 2026-12-14. study/refset/.
+          S1b  DONE  The reference set (docs/running REFERENCE SET), study/refset/: single-core
+                     jobs exact, 64-core jobs on 14 headline statistics (owner, 2026-12-14).
+                     The 8-core job returns with P0.10 (reports/009).
           S1c  DONE  The model fixes, bridge, sweep driver and memory3d (submodule) committed
                      on branch memory3d-study; commits 57eebef..4a7b156.
           S1d  DONE  One tree (owner, 2026-12-14): built on rsgvm19 in place; study/ holds the
@@ -55,7 +56,7 @@ THE STEPS
                      build reproduces the el8 build's results exactly (docs/changelog).
           S1e  DONE  Results vary run to run when a job has too few host CPUs; exact when it has
                      enough or is unpinned. The rule is in docs/style
-                     TESTS 2 and reports/006; reports/007 stays open for the cause.
+                     TESTS 2; reports/007 stays open for the cause.
 
  P0       Trustworthy measurements.
           P0.1 NEXT  Host-core autodetect counts only CPUs 0-83. Design: reports/001, approved
@@ -70,6 +71,12 @@ THE STEPS
                      memory model against memory3d's numbers.
           P0.8 open  A fair single-agent reference: the 8-tile chip with one core active.
                      reports/005.
+          P0.9 open  A 64-core run can crash after its ROI in Core::hookPeriodicInsCall.
+                     reports/008.
+          P0.10 NEXT A mix's window ends when every copy has run once, not at its count.
+                     reports/009. Owner chose (2026-12-14) to end mixes by instruction
+                     count; design in reports/009 awaits approval. Blocks S1b's 8-copy job
+                     and the load-sweep readings.
 
  P1       The memory system's structure.
           P1.1 WAIT  A vault over each tile: one channel a tile at 16, 32, 64 cores; 18 jobs on
@@ -115,6 +122,13 @@ DETOURS TAKEN
 
     Dates are the day the detour was found or, for the three 2026-12-14 lines, written down.
 
+    2026-12-14  The reference set's per-statistic spread flags unchanged code in every held-out
+                run; checked on headline statistics instead: S1b (docs/changelog REFERENCE SET).
+    2026-12-14  Mix windows end when every copy has run once (last-restart), not at the asked
+                count: the 8-copy reference job measures 0.5-0.9M instructions; the 64-agent
+                load-sweep readings compare 337M against 3200M windows. P0.10, reports/009.
+    2026-12-14  A 64-core reference run crashed after its ROI (SIGSEGV in the periodic hook)
+                and was marked ok: P0.9, reports/008. The spread reruns that one job.
     2026-12-14  Pinned to 4 host CPUs a run is not repeatable: S1e, reports/007.
     2026-12-14  The project is spread over four directories: S1d, done the same day.
     2026-12-14  No agent standards existed when P0.1's edit began: step S1.

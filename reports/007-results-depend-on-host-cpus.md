@@ -38,5 +38,5 @@ cells is not a result from one run each. The single-agent iso-area runs were unp
 
 Fix. Not a code change: a rule. A single-core job runs on 16 CPUs to itself, and is compared
 exactly. A multi-core result is compared against a spread measured from repeated runs
-of that job (reports/006). Whether the spread shrinks with run length is open: the load sweep
+of that job (docs/running REFERENCE SET). Whether the spread shrinks with run length is open: the load sweep
 ran 10 times longer than these runs.
