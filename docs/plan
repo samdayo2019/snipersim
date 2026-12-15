@@ -59,8 +59,8 @@ THE STEPS
                      TESTS 2; reports/007 stays open for the cause.
 
  P0       Trustworthy measurements.
-          P0.1 NEXT  Host-core autodetect counts only CPUs 0-83. Design: reports/001, approved
-                     by the owner 2026-12-14; built after S1b's spread runs.
+          P0.1 DONE  Host-core autodetect counted only CPUs 0-83; now CPU_COUNT of the mask
+                     (docs/changelog HOST CORES).
           P0.2 open  Negative elapsed time with refresh on. reports/002.
           P0.3 open  The sweep marks an aborted run ok. reports/003.
           P0.4 open  DRAM latency includes time before the ROI. reports/004.

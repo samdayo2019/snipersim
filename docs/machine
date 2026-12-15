@@ -11,9 +11,10 @@ runner's and each run-sniper's process group, SIGCONT to resume.
 
 PINNING
 
-Sniper counts host cores only among CPUs 0-83 (common/misc/config.cc:68, reports/001). Under
-taskset to CPUs 84 and above it counts 0 and the barrier never releases. Every pinned run sets
-`-c general/num_host_cores=N`.
+Sniper counts the CPUs in its affinity mask and logs "[SNIPER] Host cores: N" (P0.1). Before
+2026-12-14 it counted only CPUs 0-83, so a run pinned to 84 and above counted 0 and the barrier
+never released. Every pinned run still sets `-c general/num_host_cores=N`, so runs compare with
+the reference set's saved runs, which set 16.
 
 KILLING
 

@@ -11,7 +11,7 @@ the step in progress and every detour, is `docs/plan`.
   mesh, controllers, refresh, instruction count), or the difference is stated beside the number.
 - A result is read only from a run that reached the end of its ROI and wrote `sim.stats`.
   run-sniper exits 0 after some crashes (reports/003); check `sim.out` and the log.
-- Every run is pinned with taskset and sets `general/num_host_cores` (reports/001). Stay inside
+- Every run is pinned with taskset and sets `general/num_host_cores` (docs/machine PINNING). Stay inside
   the core budget in docs/machine.
 - One tree: this repository, built on rsgvm19 (docs/running BUILD). No copies of it elsewhere.
   Every run uses a binary built from a commit.

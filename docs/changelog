@@ -5,6 +5,16 @@ few plain sentences indented under it: what changed, why, and what it was measur
 recording something tried and reverted is the most useful kind. No tables of results; name the run
 directory that holds them. Pending work is reports/.
 
+2026-12-14  HOST CORES
+
+    Sniper counted host cores by testing CPUs 0 to _SC_NPROCESSORS_ONLN, which is the enum
+    constant 84, not the CPU count; pinned to CPUs 84 and above it counted 0 and hung. It now
+    takes CPU_COUNT of its affinity mask and logs "[SNIPER] Host cores: N" (common/misc/config.cc).
+    With num_host_cores unset it logs 4 pinned to 96-99, 16 to 80-95 and 128 unpinned;
+    ag_u_git_status pinned to 96-99 ran its whole ROI in 35 s. Runs that set num_host_cores are
+    unchanged: the reference set (run p01) moved no single-core statistic and no 64-core headline
+    statistic.
+
 2026-12-14  REFERENCE SET
 
     study/refset/ reruns ag_u_git_status on 1 core and codex_sandbox on 64 cores (32M + 32M),
