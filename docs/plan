@@ -71,8 +71,9 @@ THE STEPS
                      memory model against memory3d's numbers.
           P0.8 open  A fair single-agent reference: the 8-tile chip with one core active.
                      reports/005.
-          P0.9 open  A 64-core run can crash after its ROI in Core::hookPeriodicInsCall.
-                     reports/008.
+          P0.9 open  A run can crash after its ROI in a hook lookup (Core::hookPeriodicInsCall;
+                     barrierRelease). reports/008. Half the 8-copy runs crash with the
+                     fast-forward interval at 100 ns.
           P0.10 IN PROGRESS A mix's window ends when every copy has run once, not at its
                      count. reports/009. --sim-end=roi-restart committed; checks 1, 2 (window
                      bound waived to 0.1%, owner 2026-12-14) and 4 pass. Running: check 5 (the
@@ -83,8 +84,10 @@ THE STEPS
           P0.11 open Under roi-restart the 8-core job's global.time varies 7-10% sd run to
                      run while its memory traffic repeats to 0.6%. reports/010. Mostly the
                      barrier lagging the cores by up to 100 us at roi-begin (fast-forward
-                     interval), which global.time counts; 2.4-6.7% remains under restarts.
-                     Next: rerun with the interval at 100 ns. Blocks P0.10 check 5 and the
+                     interval), which global.time counts. Confirmed: at 100 ns the lag is
+                     under 1% and the 64-core reference job's stacked gain is 1.28x, not 1.18x.
+                     Waits on the owner's choice of fix. What remains is real: one stacked run
+                     in 5-10 runs 5-18% slower on its own clock. Blocks P0.10 check 5 and the
                      load-sweep rerun.
           P0.12 open A core can stall a whole 64-core window on cache hits that take
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
@@ -136,6 +139,8 @@ DETOURS TAKEN
 
     2026-12-14  The reference set's per-statistic spread flags unchanged code in every held-out
                 run; checked on headline statistics instead: S1b (docs/changelog REFERENCE SET).
+    2026-12-15  With the fast-forward interval at 100 ns, 10 of 20 8-copy runs crash after the
+                ROI in HooksManager::callHooks from barrierRelease: P0.9, reports/008.
     2026-12-15  global.time includes up to 100 us of barrier lag at roi-begin (warmup
                 barrier interval): P0.11, reports/010.
     2026-12-15  P0.10 check 3's stacked 64-core run: core 0 stalled the whole window, its

@@ -88,10 +88,38 @@ global.time gives the stacked design 1.18x over ddr5x8 (4.84/4.11); the cores' c
 1.27x ((4.84-0.79)/(4.11-0.91)). Every multi-core reading in AGENTS.md is measured this way.
 The check 3 lags exceed one warmup step and are not explained yet.
 
-Next. (a) Rerun the test with perf_model/fast_forward/oneipc/interval=100 (ns): if the barrier
-lag is the cause, global.time's sd falls to the core-clock figures. (b) Find the second source
-under roi-restart.
+Test (a), 2026-12-15, commit 24c4caa: the same 8-copy last-restart runs (10 a design) and the
+64-core reference job (2 a design, 32M + 32M), with -c perf_model/fast_forward/oneipc/interval=100
+(100 ns). Lag here is the mean core clock at roi-begin less the barrier's; sd over the runs:
+
+    runs                        global.time   mean core clock   lag share   mean global.time
+    8 copies 16M ddr5x8 (10)      0.85%          0.85%            0.4-0.7%    3.68e11
+    8 copies 16M stacked (9)      5.79%          5.85%            0.1-0.4%    2.73e11
+    64-core ref ddr5x8 (2)        0.20%          0.17%            0.5-0.6%    4.04e11
+    64-core ref stacked (2)       0.04%          0.17%            0.2-0.4%    3.15e11
+
+The lag falls from 17-28% of global.time to under 1%, and global.time then agrees with the
+cores' clocks. The cores' clocks do not move with the interval: at 100 us the same 8-copy runs'
+mean core clock is 3.62-3.79e11 (ddr5x8) and 2.66-2.97e11 (stacked). The 64-core reference job's
+global.time drops from 4.84e11 to 4.04e11 (ddr5x8) and from 4.11e11 to 3.15e11 (stacked): the
+stacked design's gain over ddr5x8 is 1.28x, not 1.18x. Confirmed: the barrier lag is the cause.
+
+What remains is real run-to-run variation on the stacked design, on both clocks: 8 of 9 runs at
+2.66-2.74e11 fs and one (n08-stacked-02) at 3.15e11, 18% slower, with no lag. The 100 us test
+had the same shape on core clocks: 8 at 2.66-2.69e11, stacked-07 2.82e11 and stacked-08 2.97e11.
+This is the second source, and it is present without restarts. Not yet found.
+
+At 100 ns, 10 of the 20 8-copy runs died of SIGSEGV after the ROI ended (0 of 20 at 100 us; the
+4 64-core runs exited 0). Backtrace: HooksManager::callHooks (hooks_manager.cc:49) from
+BarrierSyncServer::barrierRelease (barrier_sync_server.cc:290), during fast-forward, as a new
+application is created. This is reports/008's crash, made frequent. 9 of the 10 wrote sim.stats
+and are read above; n08-stacked-04 wrote none and is not read. Runs:
+/tmp/claude-449447/s/749147058221/scratchpad/p011b (scratch).
+
+Next. Find why one stacked run in 5 to 10 runs 5-18% slower on its own clock.
 
 Fix. Not designed. Candidates for the owner: set the barrier to the cores' time at roi-begin
-(Sniper code); a smaller fast-forward interval (config, slower warmup); or measure windows
-from the per-core clocks (sweep and refcheck only, also re-reads old runs).
+(Sniper code); a smaller fast-forward interval (config: test (a) shows it removes the lag; the
+8-copy runs took 108-113 s of wall time against 86-95 s, the 64-core run left its ROI at 181 s
+against 208 s; it crashes half the 8-copy runs after the ROI until reports/008 is fixed); or measure windows from the per-core clocks (sweep and refcheck only,
+also re-reads old runs).

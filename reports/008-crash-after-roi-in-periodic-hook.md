@@ -30,5 +30,13 @@ thread lock (core.cc:197); HOOK_APPLICATION_EXIT and HOOK_APPLICATION_START unde
 rehash under a concurrent lookup: a null access in a hashtable lookup, as seen. The first
 app exit of a 64-copy run with --sim-end=last-restart comes near the ROI's end.
 
+Second site (2026-12-15, reports/010 test (a)). With perf_model/fast_forward/oneipc/interval
+at 100 ns instead of 100 us, 10 of 20 8-copy last-restart runs died of SIGSEGV after the ROI
+(0 of 20 at 100 us). Backtrace: HooksManager::callHooks (hooks_manager.cc:49) from
+BarrierSyncServer::barrierRelease (barrier_sync_server.cc:290), from
+FastForwardPerformanceManager::hook_instr_count, in fast-forward, as "Creating new application"
+is logged. A shorter interval calls the hook from barrierRelease 1000 times as often, which
+fits the lead above: a lookup racing an insert of the first HOOK_APPLICATION_START.
+
 Fix. Not designed. First, how often: count it over the remaining spread runs. Then read what
 the hook at core.cc:194 looks up after the ROI ends.
