@@ -57,3 +57,7 @@ Single agent, 23 traces, 15 designs (study/isoarea-100mm2, results-traces.csv):
 fast designs 1.13-1.18x, slow designs 0.76-0.80x over DDR5 with 1 controller.
 At 64 agents on tsv_16384k_ea9b4d7e_h_tree_bottom the mesh, not the memory, limits the chip:
 packet delay 23.5 ns, of which 23.1 ns queues at link inputs; IPC a core 0.35 (1.57 at 8 agents).
+
+These readings predate commit 5cb24ce, which drops the barrier lag at roi-begin from global.time
+(reports/010): 0.1-0.3% of a load-sweep window, 0-3.1% of a single-agent trace; per-design means
+move under 0.2%, and the readings stand.

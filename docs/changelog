@@ -5,6 +5,20 @@ few plain sentences indented under it: what changed, why, and what it was measur
 recording something tried and reverted is the most useful kind. No tables of results; name the run
 directory that holds them. Pending work is reports/.
 
+2026-12-15  ROI START CLOCK
+
+    global.time counted up to one fast-forward interval (100 us) of barrier lag at roi-begin: the
+    snapshot was taken before Sniper left fast-forward, while the barrier still held its last
+    fast-forward release (reports/010). enablePerformance now leaves fast-forward first, and
+    FastForwardPerformanceManager::disable moves the barrier's clock to its next release time
+    (common/system/magic_server.cc, fastforward_performance_manager.cc). Reference set (run
+    p011): the single-core jobs drop 1.96e9 fs (-0.61% DDR5, -0.72% stacked), only time-derived
+    statistics move; the 64-core job drops 17.1% (ddr5x8, 4.027e11 fs) and 23.5% (stacked,
+    3.135e11 fs), stacked over ddr5x8 1.18x to 1.285x, other headline statistics within the old
+    spread. saved/ rewritten from p011; spread/ rebuilt from p011 and f01-f09 (10-run means:
+    ddr5x8 4.027e11, stacked 3.181e11, 1.266x; sd 0.27% and 0.95%, so the check now misses a
+    64-core global.time change under 1.4% and 4.7%).
+
 2026-12-14  MIX WINDOWS BY INSTRUCTION COUNT
 
     A mix ended once every copy had finished once, whatever roi-icount asked: the 8-core

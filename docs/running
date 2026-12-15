@@ -66,7 +66,7 @@ job matches saved/ exactly. A multi-core job is checked on 14 headline statistic
 over cores (refcheck.py HEADLINE): each lies within a 99.9% prediction interval of the spread
 runs' mean (spread/: mean and sd over 10 or 11 runs on one commit). Per-core and rare statistics
 move between identical runs and are printed, not checked. The check cannot see a change smaller
-than about 3% (stacked) or 5.6% (ddr5x8) in 64-core global.time; give it 3 runs of the changed
+than about 4.7% (stacked) or 1.4% (ddr5x8) in 64-core global.time; give it 3 runs of the changed
 code (`refcheck.py a b c`) to narrow that. `refcheck.py --save <name>` and `--spread <names>`
 re-make saved/ and spread/ after a change meant to move results; spread-runs.sh makes the extra
 runs (about 2 hours).

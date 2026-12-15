@@ -177,3 +177,42 @@ latest core clock at roi-begin):
 Check: the reference set (single-core jobs change only in time-derived statistics, as above),
 then the 8-copy last-restart test at the default interval: global.time sd should fall to the
 core-clock figures (ddr5x8 about 1.6%, stacked about 3.8%).
+
+Reference set on commit 5cb24ce (study/refset/runs/p011), against saved/ and spread/ of the old code:
+- baseline ag_u_git_status: global.time 3.1926e11 -> 3.1730e11 fs, -0.6143%, exactly the 1.961e9 fs
+  predicted. 11 of 2489 statistics moved, all derived from time: barrier.global_time(_begin),
+  global.time(_begin), performance_model.elapsed_time, cycle_count, idle_elapsed_time, ipc,
+  thread.bottle_contrib_time, thread.bottle_runtime_time. No count moved.
+- tsv_16384k_ea9b4d7e_h_tree_bottom ag_u_git_status: -0.7222% (the same 1.961e9 fs of a shorter
+  window), the same 11 kinds of statistics.
+- idle_elapsed_time is now slightly negative on both (-0.9e8 and -1.2e8 fs): at roi-end the core's
+  clock is about one 100 ns quantum ahead of the barrier's. It was hidden inside the old gap.
+- 64-core job: global.time ddr5x8 4.027e11 fs (-17.1%), stacked 3.135e11 fs (-23.5%); stacked over
+  ddr5x8 1.285x (100 ns test: 4.04e11, 3.15e11, 1.28x). The other 13 headline statistics lie
+  within 2.2 sd of the old spread.
+
+8-copy last-restart test on commit 5cb24ce (16M + 16M, default 100 us interval, 10 runs a design;
+/tmp/claude-449447/s/749147058221/scratchpad/p011c, scratch). All 20 exited 0. global.time now
+equals the latest core's end less the latest core's begin to 0.1% in every run.
+
+    runs            global.time sd   before the fix   mean core clock sd   mean global.time
+    ddr5x8 (10)        1.28%            1.99%              0.96%             3.58e11
+    stacked (10)       4.43%           12.42%              4.23%             2.70e11
+
+What remains on the stacked design is the real variation found in test (a): 8 runs at 2.61-2.67e11
+fs, n08-stacked-01 at 2.83e11 (+6%) and n08-stacked-03 at 3.00e11 (+13%).
+
+64-core spread on commit 5cb24ce (p011 and f01-f09, run one after another 12:01-14:40, CPUs
+96-111): all 18 runs ok. global.time, fs:
+
+    run       p011    f01     f02     f03     f04     f05     f06     f07     f08     f09
+    ddr5x8   4.027   4.046   4.021   4.017   4.022   4.042   4.026   4.018   4.038   4.016  (e11)
+    stacked  3.135   3.143   3.147   3.164   3.204   3.207   3.215   3.197   3.198   3.197  (e11)
+
+ddr5x8 sd 0.27% (old spread 1.05%); stacked sd 0.95% (old 0.61%). With the check's 5.01 sd limit
+the reference set now misses a change under about 1.4% (ddr5x8) or 4.7% (stacked) in 64-core
+global.time. The stacked runs fall in two groups, the first four at 3.135-3.164e11 and the last
+six at 3.197-3.215e11. f01 and f03 took 1783 s and 1664 s of wall time against 250-370 s for the
+rest, so the host was busy for part of the first group; whether host load moves the simulated
+result (thread interleaving in a multi-threaded run) is not established. It is part of the
+remaining stacked variation (P0.11).
