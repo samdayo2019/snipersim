@@ -26,3 +26,5 @@ names.
     2026-12-14  The plan is docs/plan. Every detour is written into it when found.
     2026-12-14  One tree: snipersim-l3fix, built on rsgvm19, on github.com/samdayo2019/snipersim.
                 No separate el8 copy.
+    2026-12-14  A mix ends by its instruction count: copies restart for as long as the measured
+                window lasts (reports/009), not when every copy has finished once.

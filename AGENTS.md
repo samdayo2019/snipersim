@@ -48,6 +48,11 @@ controllers (study/loadsweep-100mm2, dash/loads.csv):
 At 64 agents two slow designs pass the fast ones: tsv_16384k_df6f3a13_mat_bus_bottom 1.62x,
 hybrid_bond_vbl_p128_c512_t1_a4 1.43x.
 
+IN QUESTION (reports/009): every load-sweep window ended when each copy had run once, not at
+the asked count. 8 to 32 agents: one pass each, cold caches. 64 agents: ddr5x8 and df6f3a13
+one pass (337M, 375M), ea9b4d7e and hybrid_bond_vbl 3200M. The 64-agent row and the "slow
+designs pass the fast ones" reading compare unlike windows.
+
 Single agent, 23 traces, 15 designs (study/isoarea-100mm2, results-traces.csv):
 fast designs 1.13-1.18x, slow designs 0.76-0.80x over DDR5 with 1 controller.
 At 64 agents on tsv_16384k_ea9b4d7e_h_tree_bottom the mesh, not the memory, limits the chip:
