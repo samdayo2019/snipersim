@@ -46,15 +46,19 @@ THE STEPS
           AGENTS.md, CLAUDE.md, docs/, reports/. A detour taken at P0.1, whose code edit began
           with no design review; that edit is reverted until it goes through docs/review.
           S1a  DONE  Write the standards files.
-          S1b  NEXT  Build the reference set (docs/running REFERENCE SET).
+          S1b  open  Build the reference set (docs/running REFERENCE SET). Design: reports/006;
+                     second-model review, then the owner.
           S1c  DONE  The model fixes, bridge, sweep driver and memory3d (submodule) committed
                      on branch memory3d-study; commits 57eebef..4a7b156.
           S1d  DONE  One tree (owner, 2026-12-14): built on rsgvm19 in place; study/ holds the
-                     sweeps, repos/memory3d the models; the el8 copy is deleted. The new build
-                     matches the el8 build within run-to-run spread (docs/changelog).
+                     sweeps, repos/memory3d the models; the el8 copy is deleted. Unpinned, the new
+                     build reproduces the el8 build's results exactly (docs/changelog).
+          S1e  NOW   Results vary run to run when a job has too few host CPUs; exact when it has
+                     enough or is unpinned. Blocks S1b (the spread depends on it). reports/007.
 
  P0       Trustworthy measurements.
-          P0.1 NEXT  Host-core autodetect counts only CPUs 0-83. reports/001.
+          P0.1 NEXT  Host-core autodetect counts only CPUs 0-83. Design: reports/001; under
+                     review with S1b.
           P0.2 open  Negative elapsed time with refresh on. reports/002.
           P0.3 open  The sweep marks an aborted run ok. reports/003.
           P0.4 open  DRAM latency includes time before the ROI. reports/004.
@@ -106,6 +110,7 @@ DETOURS TAKEN
 
     Dates are the day the detour was found or, for the three 2026-12-14 lines, written down.
 
+    2026-12-14  Pinned to 4 host CPUs a run is not repeatable: S1e, reports/007.
     2026-12-14  The project is spread over four directories: S1d, done the same day.
     2026-12-14  No agent standards existed when P0.1's edit began: step S1.
     2026-12-14  The 1-agent and 8-agent setups differ (8 MB local L3, no mesh against 1 MB a

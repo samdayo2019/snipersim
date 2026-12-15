@@ -30,9 +30,10 @@ SET), plus a microbenchmark when the change touches a model's timing.
 
  1. Write down the expected effect before running: which statistic moves, which way, by how much,
     and why.
- 2. Sniper is not deterministic: two runs of one job differ (ag_u_git_status on
-    tsv_16384k_ea9b4d7e_h_tree_bottom, 3 runs: 0.0014% in thread.nonidle_elapsed_time). A change
-    that should not move a result moves it by no more than that spread, measured on the same job.
+ 2. A single-core run on 16 host CPUs to itself, or unpinned, repeats exactly: a change that
+    should not move it moves no statistic. A multi-core run does not repeat (codex_sandbox on 8
+    cores, 4 runs: 0.44% range in simulated time, reports/007): a change that should not move it
+    moves each statistic by no more than that statistic's spread over repeated runs.
  3. A model change is checked on a microbenchmark whose answer is known by hand: a pointer chase
     gives latency, a stream gives bandwidth (tracker task P0.7).
  4. Use the smallest run that reaches the case: fewest cores and instructions.

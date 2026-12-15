@@ -12,10 +12,9 @@ directory that holds them. Pending work is reports/.
     two sweep roots moved to study/, with links left at their old paths. make clean leaves
     decoder_lib/libdecoder.a, which held an Ubuntu build and failed the link
     (__libc_single_threaded); it was removed and rebuilt. ag_u_git_status on
-    tsv_16384k_ea9b4d7e_h_tree_bottom, pinned to 4 host CPUs with num_host_cores=4: the new build
-    269,441,368,012 and 269,442,740,558 fs non-idle time, the el8 build 269,439,015,076 fs; the
-    el8 build's own run on 2026-12-09, unpinned, 269,639,014,636 fs (0.074% more), so pinning and
-    the host-core count move a result more than the build does.
+    tsv_16384k_ea9b4d7e_h_tree_bottom, unpinned: the new build gives every statistic but
+    wall-clock equal to the el8 build's run of 2026-12-09 (4 runs). Pinned to 4 host CPUs it
+    varies run to run (reports/007).
 
 2026-12-14  AGENT STANDARDS OF PRACTICE
 
