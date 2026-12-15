@@ -73,10 +73,11 @@ THE STEPS
                      reports/005.
           P0.9 open  A 64-core run can crash after its ROI in Core::hookPeriodicInsCall.
                      reports/008.
-          P0.10 NEXT A mix's window ends when every copy has run once, not at its count.
-                     reports/009. Owner chose (2026-12-14) to end mixes by instruction
-                     count; design in reports/009 awaits approval. Blocks S1b's 8-copy job
-                     and the load-sweep readings.
+          P0.10 IN PROGRESS A mix's window ends when every copy has run once, not at its
+                     count. reports/009. --sim-end=roi-restart committed; checks 1, 2 (window
+                     bound waived to 0.1%, owner 2026-12-14) and 4 pass. Running: check 5 (the
+                     8-core reference job's saved run and spread, 10 runs), then check 3 (two
+                     64-core runs, 330M + 660M). Blocks the load-sweep readings.
 
  P1       The memory system's structure.
           P1.1 WAIT  A vault over each tile: one channel a tile at 16, 32, 64 cores; 18 jobs on

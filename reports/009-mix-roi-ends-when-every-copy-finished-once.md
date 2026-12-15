@@ -70,12 +70,27 @@ Checks:
   1. Off: the reference set passes (single-core jobs exact, 64-core jobs within spread).
   2. On, codex_sandbox on 8 cores, 41M + 82M, 5 runs, each under a timeout (a hang fails):
      the window, summed from sim.stats between roi-begin and roi-end, is 82M within one
-     periodic-hook interval; no core's count in the window is below half the median; the run
+     periodic-hook interval (waived to 0.1%, see Results); no core's count in the window is below half the median; the run
      ends by itself after the ROI, without --stop-after-roi, within one pass (app starts after
      the ROI end at most one per copy); exit 0, sim.out written, refcheck finds no fault.
   3. On, 64 cores, 330M + 660M: as check 2, 2 runs.
   4. On, without --roi-script: a clean assert at startup.
   5. The reference set's 8-core job becomes 41M + 82M with roi-restart; its spread is rerun.
+
+Results (binary of the P0.10 commit's code, built before commit; check 3 and 5 pending):
+  1. Pass: run p010off, 0 of 3629 and 0 of 2489 single-core statistics moved, 0 of 14 headline
+     statistics on either 64-core job.
+  2. Pass under a waiver. Five runs (ddr5x8 x3, ea9b4d7e x2) exit 0 in 6 to 8 minutes, sim.out
+     written, no fault, no app start after the ROI end, every core 0.95 to 0.99 of the median.
+     The windows are 81.95M to 81.99M, 5k to 46k (0.01% to 0.06%) short of 82M, beyond the
+     one-interval bound above. The shortfall is not from this change: under last-restart the
+     64-core reference job asked 32M and sim.stats shows 31.8M (0.6% short); roi-icount counts
+     the global instruction count, which runs ahead of performance_model.instruction_count.
+     WAIVER (owner, 2026-12-14): check 2's window bound is 0.1% of the asked count, not one hook
+     interval. It still fails the old mode, whose window was one pass (41M, 50% short).
+  4. Pass: "*ERROR* traceinput/restart_until_roi_end needs general/roi_script=true
+     (--roi-script)", exit 134.
+Run logs: the scratchpad p010/ of session 01Pm8Lvi2RvtPv7S8jj7oMXX (not kept).
 
 Cost. A 64-core job at one pass + two passes is about 990M instructions in all: 4 to 6 hours
 on the old runs' speed (ddr5x8 337M in 6900 s; ea9b4d7e 3200M in 42,580 s).

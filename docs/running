@@ -47,14 +47,16 @@ dash/cells.csv. It runs serially: sniper_lib hangs in threads.
 
 REFERENCE SET
 
-study/refset/ holds four short jobs rerun after every change:
+study/refset/ holds six short jobs rerun after every change:
 
     ag_u_git_status, 1 core, whole ROI          DDR5 baseline; tsv_16384k_ea9b4d7e_h_tree_bottom
+    codex_sandbox, 8 cores, 41M + 82M           ddr5x8; tsv_16384k_ea9b4d7e_h_tree_bottom
     codex_sandbox, 64 cores, 32M + 32M          ddr5x8; tsv_16384k_ea9b4d7e_h_tree_bottom
 
-The 8-core job (41M + 41M) is out until P0.10: its window was empty (reports/009). The
-single-core jobs use the iso-area setup, the multi-core jobs the load sweep's. They run one at a
-time on CPUs 96-111, about 12 minutes in all:
+The 8-core job runs under --sim-end=roi-restart, one pass warmup and two passes measured
+(reports/009); until its saved/ and spread/ exist (P0.10 check 5) refcheck.py marks it NO SAVED
+RUN. The single-core jobs use the iso-area setup, the multi-core jobs the load sweep's. They run
+one at a time on CPUs 96-111, about 26 minutes in all:
 
     study/refset/run.sh run <name>              jobs under study/refset/runs/<name>/
     study/refset/refcheck.py <name>...          compare with saved/; exit 1 on a mark

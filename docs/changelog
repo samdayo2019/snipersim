@@ -5,6 +5,18 @@ few plain sentences indented under it: what changed, why, and what it was measur
 recording something tried and reverted is the most useful kind. No tables of results; name the run
 directory that holds them. Pending work is reports/.
 
+2026-12-14  MIX WINDOWS BY INSTRUCTION COUNT
+
+    A mix ended once every copy had finished once, whatever roi-icount asked: the 8-core
+    reference job (41M + 41M) measured nothing and the 64-agent load-sweep runs measured 337M of
+    3200M (reports/009). --sim-end=roi-restart (traceinput/restart_until_roi_end) restarts copies
+    until the ROI has ended, then stops at the next application end. Off, the reference set is
+    unchanged (run p010off). On, five 8-core runs at 41M + 82M measured 81.95M to 81.99M, every
+    core 0.95 to 0.99 of the median, and stopped with no restart after the ROI. The window runs
+    up to 0.06% short of the asked count, as it did before (64-core job: 31.8M of 32M); check 2's
+    one-interval bound is waived to 0.1% (owner). The 8-core reference job is back with
+    roi-restart, 41M + 82M.
+
 2026-12-14  HOST CORES
 
     Sniper counted host cores by testing CPUs 0 to _SC_NPROCESSORS_ONLN, which is the enum

@@ -44,7 +44,7 @@ def usage():
         '  [--wrap-sim=]' + \
         '  [--sde-arch=]' + \
         '  [--mpi [--mpi-ranks=<ranks>] [--mpi-exec="<mpiexec -mpiarg...>"] ]' + \
-        '  {--traces=<trace0>,<trace1>,... [--sim-end=<first|last|last-restart (default: first)>]' + \
+        '  {--traces=<trace0>,<trace1>,... [--sim-end=<first|last|last-restart|roi-restart (default: first)>]' + \
         '  |  --pinballs=<pinball-basename>,*' + \
         '  |  --pid=<process-pid>' + \
         '  |  [--sift]' + \
@@ -66,7 +66,7 @@ sniperoptions = []
 roi_only = False
 roi_script = False
 sim_end = 'first'
-sim_end_valid = ('first', 'last', 'last-restart')
+sim_end_valid = ('first', 'last', 'last-restart', 'roi-restart')
 use_viz = False
 use_viz_profile = ''
 use_viz_aso = ''
@@ -501,6 +501,11 @@ elif sim_end == 'last':
 elif sim_end == 'last-restart':
   sniperoptions.append('-g --traceinput/stop_with_first_app=false')
   sniperoptions.append('-g --traceinput/restart_apps=true')
+elif sim_end == 'roi-restart':
+  # Restart apps until the scripted ROI ends, then stop at the next app end (reports/009).
+  sniperoptions.append('-g --traceinput/stop_with_first_app=false')
+  sniperoptions.append('-g --traceinput/restart_apps=true')
+  sniperoptions.append('-g --traceinput/restart_until_roi_end=true')
 
 if use_viz:
   scripts.append('periodic-stats:1000:2000')

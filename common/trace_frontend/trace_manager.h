@@ -7,6 +7,7 @@
 #include "_thread.h"
 #include "sift_reader.h"
 #include <vector>
+#include <atomic>
 
 class TraceThread;
 
@@ -44,6 +45,8 @@ class TraceManager
       Semaphore m_done;
       const bool m_stop_with_first_app;
       const bool m_app_restart;
+      const bool m_restart_until_roi_end;  //< Restart apps until the ROI ends, then stop (reports/009)
+      std::atomic<bool> m_roi_ended;       //< Set by HOOK_ROI_END without a lock: it fires under the thread lock
       const bool m_emulate_syscalls;
       UInt32 m_num_apps;
       UInt32 m_num_apps_nonfinish;  //< Number of applications that have yet to complete their first run
@@ -61,6 +64,7 @@ class TraceManager
       friend class Monitor;
 
       void setTraceReaderHandlers(Sift::Reader* reader, TraceThread* trace_thread);
+      static SInt64 hookRoiEnd(UInt64 self, UInt64 arg);
 
    public:
       TraceManager();

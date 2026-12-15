@@ -15,9 +15,28 @@
 // #define DEBUG
 
 TraceManager::TraceManager()
-   : m_monitor(new Monitor(this)), m_threads(0), m_num_threads_started(0), m_num_threads_running(0), m_done(0), m_stop_with_first_app(Sim()->getCfg()->getBool("traceinput/stop_with_first_app")), m_app_restart(Sim()->getCfg()->getBool("traceinput/restart_apps")), m_emulate_syscalls(Sim()->getCfg()->getBool("traceinput/emulate_syscalls")), m_num_apps(Sim()->getCfg()->getInt("traceinput/num_apps")), m_num_apps_nonfinish(m_num_apps), m_app_info(m_num_apps), m_tracefiles(m_num_apps), m_responsefiles(m_num_apps)
+   : m_monitor(new Monitor(this)), m_threads(0), m_num_threads_started(0), m_num_threads_running(0), m_done(0), m_stop_with_first_app(Sim()->getCfg()->getBool("traceinput/stop_with_first_app")), m_app_restart(Sim()->getCfg()->getBool("traceinput/restart_apps")), m_restart_until_roi_end(Sim()->getCfg()->getBool("traceinput/restart_until_roi_end")), m_roi_ended(false), m_emulate_syscalls(Sim()->getCfg()->getBool("traceinput/emulate_syscalls")), m_num_apps(Sim()->getCfg()->getInt("traceinput/num_apps")), m_num_apps_nonfinish(m_num_apps), m_app_info(m_num_apps), m_tracefiles(m_num_apps), m_responsefiles(m_num_apps)
 {
    setupTraceFiles(0);
+
+   if (m_restart_until_roi_end)
+   {
+      LOG_ASSERT_ERROR(m_app_restart && !m_stop_with_first_app,
+                       "traceinput/restart_until_roi_end needs restart_apps=true and stop_with_first_app=false");
+      // Without a scripted ROI the ROI ends only when the simulator is destroyed, and the run
+      // would restart applications forever.
+      LOG_ASSERT_ERROR(Sim()->getCfg()->getBool("general/roi_script"),
+                       "traceinput/restart_until_roi_end needs general/roi_script=true (--roi-script)");
+      Sim()->getHooksManager()->registerHook(HookType::HOOK_ROI_END, TraceManager::hookRoiEnd, (UInt64)this);
+   }
+}
+
+SInt64 TraceManager::hookRoiEnd(UInt64 self, UInt64 arg)
+{
+   // No m_lock here: this hook fires under the thread lock, and signalDone takes the thread lock
+   // (through newThread) while holding m_lock.
+   ((TraceManager*)self)->m_roi_ended = true;
+   return 0;
 }
 
 void TraceManager::setupTraceFiles(int index)
@@ -308,7 +327,15 @@ void TraceManager::signalDone(TraceThread *thread, SubsecondTime time, bool abor
        if (m_app_info[app_id].num_runs == 1)
          m_num_apps_nonfinish--;
 
-       if (m_stop_with_first_app)
+       if (m_restart_until_roi_end)
+       {
+         // The run ends at the first app end after the ROI; until then every app restarts.
+         if (m_roi_ended)
+           stop();
+         else
+           newThread(app_id, true /*first*/, false /*init_fifo*/, true /*spawn*/, time, INVALID_THREAD_ID);
+       }
+       else if (m_stop_with_first_app)
        {
          // First app has ended: stop
          stop();

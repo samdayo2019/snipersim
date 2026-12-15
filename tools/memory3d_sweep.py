@@ -42,8 +42,10 @@ measured for --detailed; a shorter one is measured whole, from cold caches.
 Traces whose .sift file is missing are skipped.
 
 A workload with roi "mix" runs several traces at once, one per core (as many
-cores as traces): name, "mix", how the run ends (run-sniper --sim-end: first, or
-last-restart to rerun short traces), warmup and measured instructions summed over
+cores as traces): name, "mix", how the run ends (run-sniper --sim-end: first;
+last-restart reruns short traces until every one has finished once, which can end the run
+before the measured window does; roi-restart reruns them until the window ends, reports/009),
+warmup and measured instructions summed over
 all cores, then the .sift files (comma-separated, relative to the TSV). Speedup is
 the geometric mean over cores of each core's instruction rate vs. the baseline's.
 
