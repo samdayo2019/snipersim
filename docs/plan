@@ -77,7 +77,12 @@ THE STEPS
                      count. reports/009. --sim-end=roi-restart committed; checks 1, 2 (window
                      bound waived to 0.1%, owner 2026-12-14) and 4 pass. Running: check 5 (the
                      8-core reference job's saved run and spread, 10 runs), then check 3 (two
-                     64-core runs, 330M + 660M). Blocks the load-sweep readings.
+                     64-core runs, 330M + 660M). Blocks the load-sweep readings. Check 5's
+                     runs are done; saved/ and spread/ wait on P0.11. Check 3 running.
+          P0.11 open Under roi-restart the 8-core job's global.time varies 7-10% sd run to
+                     run while its memory traffic repeats to 0.6%. reports/010. Next: 8 copies
+                     under last-restart inside one pass, 10 runs, to tell restarts from
+                     8-core timing. Blocks P0.10 check 5 and the load-sweep rerun.
 
  P1       The memory system's structure.
           P1.1 WAIT  A vault over each tile: one channel a tile at 16, 32, 64 cores; 18 jobs on
@@ -125,6 +130,9 @@ DETOURS TAKEN
 
     2026-12-14  The reference set's per-statistic spread flags unchanged code in every held-out
                 run; checked on headline statistics instead: S1b (docs/changelog REFERENCE SET).
+    2026-12-15  Under roi-restart, ten identical 8-core reference runs differ by up to 29% in
+                global.time (sd 7-10%): P0.11, reports/010. saved/ and spread/ for the
+                8-core job held.
     2026-12-14  Mix windows end when every copy has run once (last-restart), not at the asked
                 count: the 8-copy reference job measures 0.5-0.9M instructions; the 64-agent
                 load-sweep readings compare 337M against 3200M windows. P0.10, reports/009.
