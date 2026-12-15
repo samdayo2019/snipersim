@@ -91,3 +91,7 @@ sift/recorder/obj-intel64/
 /study/**/__pycache__/
 a.out
 .sift_done
+!/study/refset/saved/
+!/study/refset/spread/
+/study/refset/runs-*.log
+/study/refset/spread.pid

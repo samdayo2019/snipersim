@@ -31,10 +31,12 @@ A single-core job pinned to 4 CPUs varies (0.074%); pinned to 16 or unpinned it 
 
 Effect on the readings. The load sweep's speedups differ between designs and agent counts by 1%
 to 60% (AGENTS.md), well above 0.44%; a difference under about 0.5% between two load-sweep
-cells is not a result from one run each. The single-agent iso-area runs were unpinned and
-repeat exactly.
+cells is not a result from one run each. The single-agent iso-area runs were unpinned but ran
+40 at a time on a loaded host: ag_u_git_status on the DDR5 baseline (2026-12-08) reads
+317,540,281,802 fs non-idle time; rerun alone, unpinned or on CPUs 96-111, 317,345,184,192 fs
+(0.06% less, study/refset). A single-core job also varies when the host is crowded.
 
-Fix. Not a code change: a rule. A single-core job runs unpinned or on 16 CPUs to itself, and is
-compared exactly. A multi-core result is compared against a spread measured from repeated runs
+Fix. Not a code change: a rule. A single-core job runs on 16 CPUs to itself, and is compared
+exactly. A multi-core result is compared against a spread measured from repeated runs
 of that job (reports/006). Whether the spread shrinks with run length is open: the load sweep
 ran 10 times longer than these runs.

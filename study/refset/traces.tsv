@@ -1,0 +1,3 @@
+# Reference set, single-core part (tools/memory3d_sweep.py --workloads; see its docstring).
+# name<TAB>trace<TAB>.sift file<TAB>instructions to use
+ag_u_git_status	trace	/nfs/pool0/sadayo24/sniper-workloads/agentic/traces/ag_u_git_status/ag_u_git_status.sift	2255943

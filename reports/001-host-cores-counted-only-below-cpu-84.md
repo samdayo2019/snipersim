@@ -23,8 +23,8 @@ DESIGN
     common/misc/config.cc:63-73: replace the loop with m_knob_num_host_cores = CPU_COUNT(&mask).
     CPU_COUNT counts every set bit of the cpu_set_t (glibc 2.28, sched.h; g++ defines
     _GNU_SOURCE; the file already uses cpu_set_t and CPU_ISSET). The sysconf branch on a failed
-    sched_getaffinity stays. Print the count once at start-up in sim.out
-    ("[SNIPER] Host cores: N"), so the check can read it.
+    sched_getaffinity stays. Print the count once at start-up
+    ("[SNIPER] Host cores: N", in the run's log), so the check can read it.
 
     What the count does: it feeds only doRelease(getNumHostCores())
     (common/system/barrier_sync_server.cc:336), the number of simulated-core threads released at

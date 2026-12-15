@@ -47,12 +47,23 @@ dash/cells.csv. It runs serially: sniper_lib hangs in threads.
 
 REFERENCE SET
 
-Not built yet (docs/plan step S1b). It will be three short runs with their saved sim.stats, rerun
-after every change:
+study/refset/ holds six short jobs rerun after every change (reports/006):
 
-    codex_sandbox, 8 cores, ddr5x8
-    codex_sandbox, 8 cores, tsv_16384k_ea9b4d7e_h_tree_bottom
-    one single-core agentic trace, baseline
+    ag_u_git_status, 1 core, whole ROI          DDR5 baseline; tsv_16384k_ea9b4d7e_h_tree_bottom
+    codex_sandbox, 8 cores, 41M + 41M           ddr5x8; tsv_16384k_ea9b4d7e_h_tree_bottom
+    codex_sandbox, 64 cores, 32M + 32M          ddr5x8; tsv_16384k_ea9b4d7e_h_tree_bottom
+
+The single-core jobs use the iso-area setup, the multi-core jobs the load sweep's. They run one
+at a time on CPUs 96-111, about 15 minutes in all:
+
+    study/refset/run.sh run <name>              jobs under study/refset/runs/<name>/
+    study/refset/refcheck.py <name>             compare with saved/; exit 1 on a mark
+
+refcheck.py reads every roi-begin to roi-end statistic, refuses an aborted run, requires the
+single-core jobs to match saved/ exactly, and allows each multi-core statistic its spread/
+(the range over 10 runs on one commit, widened by half). `refcheck.py --save <name>` and
+`--spread <names>` re-make saved/ and spread/ after a change meant to move results; spread-runs.sh
+makes the 9 extra runs (about 2 hours).
 
 A RESULT
 
