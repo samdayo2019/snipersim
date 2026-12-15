@@ -95,3 +95,5 @@ a.out
 !/study/refset/spread/
 /study/refset/runs-*.log
 /study/refset/spread.pid
+!/study/refset/saved/*.json
+!/study/refset/spread/*.json
