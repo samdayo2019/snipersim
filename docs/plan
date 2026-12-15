@@ -81,9 +81,11 @@ THE STEPS
                      runs are done; saved/ and spread/ wait on P0.11. Check 3 FAILS: the
                      ddr5x8 run passes; in the stacked run core 0 ran 7,709 of 660M (P0.12).
           P0.11 open Under roi-restart the 8-core job's global.time varies 7-10% sd run to
-                     run while its memory traffic repeats to 0.6%. reports/010. Next: 8 copies
-                     under last-restart inside one pass, 10 runs, to tell restarts from
-                     8-core timing. Blocks P0.10 check 5 and the load-sweep rerun.
+                     run while its memory traffic repeats to 0.6%. reports/010. Mostly the
+                     barrier lagging the cores by up to 100 us at roi-begin (fast-forward
+                     interval), which global.time counts; 2.4-6.7% remains under restarts.
+                     Next: rerun with the interval at 100 ns. Blocks P0.10 check 5 and the
+                     load-sweep rerun.
           P0.12 open A core can stall a whole 64-core window on cache hits that take
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
                      old load sweep (slowest core 0.85 of the median or more).
@@ -134,6 +136,8 @@ DETOURS TAKEN
 
     2026-12-14  The reference set's per-statistic spread flags unchanged code in every held-out
                 run; checked on headline statistics instead: S1b (docs/changelog REFERENCE SET).
+    2026-12-15  global.time includes up to 100 us of barrier lag at roi-begin (warmup
+                barrier interval): P0.11, reports/010.
     2026-12-15  P0.10 check 3's stacked 64-core run: core 0 stalled the whole window, its
                 accesses taking 0.24 ms each: P0.12, reports/011.
     2026-12-15  Under roi-restart, ten identical 8-core reference runs differ by up to 29% in

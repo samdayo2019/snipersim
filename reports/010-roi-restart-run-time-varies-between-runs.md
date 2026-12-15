@@ -47,9 +47,51 @@ restarts cause it. For the reference set, a spread built from these 10 runs woul
 8-core job's check see only global.time changes over about 50% (t(9) x sd x sqrt(1 + 1/10)).
 saved/ and spread/ for codex_n08_ref are not written until the owner decides.
 
-Next. A test that tells the two candidates apart: 10 runs of 8 copies under last-restart with
-a window inside one pass (16M + 16M, no copy restarts before the ROI ends). If their time
-repeats near the 64-core figure, restarts cause the noise; if not, 8-core timing does. About
-1 hour on CPUs 96-111 once check 3 is done.
+Test without restarts (2026-12-15, commit 3cfb422). 10 runs a design of 8 copies under
+last-restart, 16M + 16M, no app start inside the window (8 before the ROI ends). Windows
+15.95M to 16.02M, every core 0.95 to 0.99 of the median. global.time: ddr5x8 1.99% sd (range
+7.1%); stacked 12.42% sd (range 36.3%), in two groups: 8 runs near 3.67e11 fs and 2 near
+2.7e11 fs. So restarts are not the main cause.
 
-Fix. Not designed.
+Cause of the two groups: the barrier lags the cores at roi-begin. global.time is the barrier's
+global_time from roi-begin to roi-end. During warmup the barrier advances in steps of
+perf_model/fast_forward/oneipc/interval = 100000 ns (config/base.cfg:192), 1e11 fs. At roi-begin
+the cores' own clocks (performance_model.elapsed_time, raw in sim.stats.sqlite3) run up to one
+step ahead of it: stacked-01 barrier 2.443e12, cores 2.543e12 fs; stacked-03 barrier 2.545e12,
+cores 2.547 to 2.557e12. At roi-end they agree. global.time counts the lag as window time, and
+the "idle" above is that lag: the idle counter between start and roi-begin is its negative.
+sniper_lib's per-core elapsed_time is taken from the barrier's begin too, so it carries the lag.
+
+Measured from the raw per-core clocks instead (sd over 10 runs):
+
+    runs                        global.time   mean core clock   max end - max begin
+    last-restart 16M ddr5x8       1.99%          1.59%             1.70%
+    last-restart 16M stacked     12.42%          3.78%             4.08%
+    roi-restart 82M ddr5x8        7.02%          3.73%             2.43%
+    roi-restart 82M stacked       9.91%          6.63%             6.66%
+
+The lag is most of the noise without restarts. With restarts 2.4% to 6.7% remains, a second
+source not yet found.
+
+Effect on the readings, measured. Every mix speedup divides by global.time
+(tools/memory3d_sweep.py:542, 608). The lag of the fastest core at roi-begin, against global.time:
+
+    run                                       global.time   lag        share
+    64-core reference, stacked (current,s01-03)  4.05-4.12e11  0.90-0.94e11  22-23%
+    64-core reference, ddr5x8 (current,s01-03)   4.81-4.86e11  0.77-0.82e11  16-17%
+    check 3 (64 cores, roi-restart), ddr5x8      1.32e13       4.99e12       38%
+    check 3 (64 cores, roi-restart), stacked     8.18e12       1.51e12       18%
+
+At 64 cores some core is nearly always a full step ahead, so the lag is steady (hence the
+reference job's 0.6-1.05% sd) but large, and it differs by design. On the 64-core reference job
+global.time gives the stacked design 1.18x over ddr5x8 (4.84/4.11); the cores' clocks give
+1.27x ((4.84-0.79)/(4.11-0.91)). Every multi-core reading in AGENTS.md is measured this way.
+The check 3 lags exceed one warmup step and are not explained yet.
+
+Next. (a) Rerun the test with perf_model/fast_forward/oneipc/interval=100 (ns): if the barrier
+lag is the cause, global.time's sd falls to the core-clock figures. (b) Find the second source
+under roi-restart.
+
+Fix. Not designed. Candidates for the owner: set the barrier to the cores' time at roi-begin
+(Sniper code); a smaller fast-forward interval (config, slower warmup); or measure windows
+from the per-core clocks (sweep and refcheck only, also re-reads old runs).
