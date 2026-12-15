@@ -77,7 +77,7 @@ Checks:
   4. On, without --roi-script: a clean assert at startup.
   5. The reference set's 8-core job becomes 41M + 82M with roi-restart; its spread is rerun.
 
-Results (binary of the P0.10 commit's code, built before commit; check 3 and 5 pending):
+Results (binary of the P0.10 commit's code, built before commit):
   1. Pass: run p010off, 0 of 3629 and 0 of 2489 single-core statistics moved, 0 of 14 headline
      statistics on either 64-core job.
   2. Pass under a waiver. Five runs (ddr5x8 x3, ea9b4d7e x2) exit 0 in 6 to 8 minutes, sim.out
@@ -90,6 +90,12 @@ Results (binary of the P0.10 commit's code, built before commit; check 3 and 5 p
      interval. It still fails the old mode, whose window was one pass (41M, 50% short).
   4. Pass: "*ERROR* traceinput/restart_until_roi_end needs general/roi_script=true
      (--roi-script)", exit 134.
+  3. Fail. ddr5x8: window 659.75M (-0.04%), min core 0.91 of the median, no app start after the
+     ROI, exit 0 in 5039 s, sim.out written, no fault. Stacked: window 659.85M (-0.02%), exit 0
+     in 5376 s, but core 0 ran 7,709 instructions (median 10.2M): reports/011. Mean idle 7.4%
+     and 7.6% of the window, one core up to 38% (reports/010).
+  5. Runs done (study/refset/runs/n08-01..10, all ok, windows within 0.1%); saved/ and spread/
+     held: global.time varies 7-10% sd (reports/010).
 Run logs: the scratchpad p010/ of session 01Pm8Lvi2RvtPv7S8jj7oMXX (not kept).
 
 Cost. A 64-core job at one pass + two passes is about 990M instructions in all: 4 to 6 hours
