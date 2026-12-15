@@ -123,3 +123,57 @@ Fix. Not designed. Candidates for the owner: set the barrier to the cores' time 
 8-copy runs took 108-113 s of wall time against 86-95 s, the 64-core run left its ROI at 181 s
 against 208 s; it crashes half the 8-copy runs after the ROI until reports/008 is fixed); or measure windows from the per-core clocks (sweep and refcheck only,
 also re-reads old runs).
+
+DESIGN (owner approved building it 2026-12-15; revised after second-model review)
+
+Cause, in the code. MagicServer::enablePerformance (common/system/magic_server.cc) recorded the
+"roi-begin" stats first, then called Simulator::enablePerformanceModels, which calls
+FastForwardPerformanceManager::disable. In fast-forward, barrierRelease sets m_global_time to
+the release time (barrier_sync_server.cc:286) and the cores then run on to m_global_time plus
+perf_model/fast_forward/oneipc/interval before they sync again. disable() raises
+m_next_barrier_time to the latest running core clock but leaves m_global_time; the first
+detailed release sets m_global_time = m_next_barrier_time (:286). The snapshot held the stale
+value, and global.time counted the gap.
+
+Change (the reviewer's option b):
+1. BarrierSyncServer::setGlobalTime(t): m_global_time = max(m_global_time, t), declared in
+   ClockSkewMinimizationServer.
+2. disable(), after setFastForward(false, ...): setGlobalTime(getGlobalTime(true)), so the clock
+   holds m_next_barrier_time, the value the first detailed release gives it.
+3. enablePerformance leaves fast-forward (enablePerformanceModels, setInstrumentationMode) before
+   recordStats("roi-begin").
+
+The first version set the clock from the core clocks before the snapshot and left the order. The
+review found that other cores keep running unlocked in fast-forward between that read and
+disable(), up to one per-core periodic hook (10,000 instructions, about 2e9 fs), so a varying gap
+of up to about 2e9 fs would remain. With the order changed everything happens under the
+thread-manager lock the hook holds, and the snapshot's clock equals the first release exactly.
+
+What else moves. Cores behind the leader run in detailed mode during the snapshot; their work
+falls before the ROI. HOOK_INSTRUMENT_MODE fires before the snapshot (no script in the study
+listens to it). The roi-begin snapshot's thread.* statistics change (thread_stats_manager
+pre_stat_write reads the global clock), and sniper_lib derives per-core elapsed_time,
+idle_elapsed_time and cycle_count from global.time, so those move with it. Other readers of the
+global clock: scheduler_pinned_base (only on a setaffinity in that span), smt_timer (rob_smt
+only), queue_model_windowed_mg1 (not used in the study), stats event times and markers. Out of
+scope: the sampling manager's own fast-forward exit and runs with no fast-forward model.
+
+Expected effect on the reference readings (from re-reading existing runs, barrier end less the
+latest core clock at roi-begin):
+- Single-core reference job (ag_u_git_status, baseline): global.time drops by 1.96e9 fs of
+  3.19e11, -0.61%; the barrier never fired in its 10,000-instruction warmup, so its begin was 0.
+  Per-core elapsed, idle and cycle statistics and thread.* move with it; every count stays
+  exact. Its saved run is rewritten.
+- 64-core reference job: global.time drops about 0.8e11 fs (ddr5x8, to about 4.04e11) and 0.9e11
+  fs (stacked, to about 3.19e11); stacked over ddr5x8 from 1.18x to about 1.27x (the 100 ns test
+  measured 4.04e11, 3.15e11, 1.28x). Counts within spread. Its spread is rebuilt.
+- Single-agent sweep (AGENTS.md "fast 1.13-1.18x, slow 0.76-0.80x"): the gap is 0-3.1% of a
+  trace's window. Per-design geometric means move -0.14% to +0.18%, single traces -1.6% to +1.0%;
+  the reading stays 1.13-1.18x and 0.76-0.80x. (Whether the warmup gap is the same in fs for
+  every design is not established: warmup adds modeled memory latency to the fast-forward clock.)
+- Mixes: mix8_long's gap is up to 21% of its window; the load sweep's 0.1-0.3%.
+- The 8-core roi-restart job's remaining 2.4-6.7% sd: not touched.
+
+Check: the reference set (single-core jobs change only in time-derived statistics, as above),
+then the 8-copy last-restart test at the default interval: global.time sd should fall to the
+core-clock figures (ddr5x8 about 1.6%, stacked about 3.8%).

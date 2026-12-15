@@ -63,6 +63,9 @@ FastForwardPerformanceManager::disable()
       }
    }
    Sim()->getClockSkewMinimizationServer()->setFastForward(false, barrier_next);
+   // The global clock resumes where the first detailed release would put it, not at the last fast-forward
+   // release up to one fast-forward interval behind the cores (reports/010).
+   Sim()->getClockSkewMinimizationServer()->setGlobalTime(Sim()->getClockSkewMinimizationServer()->getGlobalTime(true));
    // If some threads were behind but still caught the barrier (everyone does in fast-forward mode),
    // make sure to release them so they have a chance to make progress and hit the barrier again at the proper time.
    Sim()->getClockSkewMinimizationServer()->release();

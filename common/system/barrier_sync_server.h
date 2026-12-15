@@ -60,6 +60,8 @@ class BarrierSyncServer : public ClockSkewMinimizationServer
       void advance();
       void setFastForward(bool fastforward, SubsecondTime next_barrier_time = SubsecondTime::MaxTime());
       SubsecondTime getGlobalTime(bool upper_bound = false) { return m_barrier_interval == SubsecondTime::MaxTime() ? m_global_time : (upper_bound ? m_next_barrier_time : m_global_time); }
+      // Moves the global clock forward to time; never back.
+      void setGlobalTime(SubsecondTime time) { m_global_time = std::max(m_global_time, time); }
       void setBarrierInterval(SubsecondTime barrier_interval) { m_barrier_interval = barrier_interval; }
       SubsecondTime getBarrierInterval() const { return m_barrier_interval; }
 

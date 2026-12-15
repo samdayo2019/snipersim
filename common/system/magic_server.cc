@@ -286,12 +286,13 @@ __attribute__((weak)) void PinDetach(void) {}
 
 void MagicServer::enablePerformance()
 {
+   // Leave fast-forward first, so the snapshot holds the global clock detailed mode resumes from.
+   Simulator::enablePerformanceModels();
+   Sim()->setInstrumentationMode(InstMode::inst_mode_roi, true /* update_barrier */);
+
    Sim()->getStatsManager()->recordStats("roi-begin");
    ninstrs_start = getGlobalInstructionCount();
    t_start.start();
-
-   Simulator::enablePerformanceModels();
-   Sim()->setInstrumentationMode(InstMode::inst_mode_roi, true /* update_barrier */);
 }
 
 void MagicServer::disablePerformance()
