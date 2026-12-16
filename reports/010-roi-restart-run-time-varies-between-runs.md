@@ -216,3 +216,31 @@ six at 3.197-3.215e11. f01 and f03 took 1783 s and 1664 s of wall time against 2
 rest, so the host was busy for part of the first group; whether host load moves the simulated
 result (thread interleaving in a multi-threaded run) is not established. It is part of the
 remaining stacked variation (P0.11).
+
+Host-load test on commit 5cb24ce (study/refset/runs/h1i..h3l, driver in scratch p011d): the
+64-core job run six times, alternating idle and loaded, both designs each time. Loaded: 16 busy
+loops, one pinned to each of CPUs 96-111 (inside the core budget); Sniper's wall time rose from
+about 250 s to about 2,300 s. All 12 runs ok. global.time, e11 fs:
+
+    run       h1i     h1l     h2i     h2l     h3i     h3l     idle mean  loaded mean
+    ddr5x8   4.000   4.034   4.020   4.058   4.024   4.040     4.015      4.044  (+0.7%)
+    stacked  3.188   3.154   3.156   3.055   3.190   3.107     3.178      3.105  (-2.3%)
+
+Host load moves the simulated result. The stacked design gets faster under load, as the busy
+first group of the spread did; ddr5x8 gets slightly slower. Under load both designs also run
+0.2-0.6% more instructions in the window. The loaded stacked mean sits 3.8 standard errors below
+the 10-run spread's mean (3.181e11); h2l alone is 4.2 sd below, inside the check's 5.01 sd limit.
+With 3 runs a side this measures the direction and rough size, not a precise figure. A likely
+path, not shown: inside one barrier quantum (100 ns) the threads run unsynchronized, so the order
+in which cores reach a shared queue (mesh link, DRAM controller) follows host scheduling. The
+stacked design spends most of its memory time queueing in the mesh, ddr5x8 in DRAM.
+
+The 8-copy test's two slow stacked runs do not follow the same pattern. n08-stacked-01 (+6%) and
+-03 (+13%) took 122 s and 97 s of wall time, but -10 took 120 s at a normal result (2.64e11);
+the other seven took 83-89 s.
+
+What this means for the study: two runs of one job can differ by about 2% in stacked 64-core
+global.time from host load alone, and the reference spread mixes quiet and busy runs. Open
+question for the owner: run only on a quiet host and flag runs whose wall time is out of line,
+or test a smaller barrier quantum (clock_skew_minimization/barrier/quantum, base.cfg:57) to see
+whether it shrinks both this and the run-to-run variation.

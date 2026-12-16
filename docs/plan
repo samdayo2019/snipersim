@@ -89,8 +89,10 @@ THE STEPS
                      Fixed (commit 5cb24ce): the 8-copy sd falls to 1.28% (ddr5x8) and 4.43%
                      (stacked), the 64-core stacked gain is 1.285x. What remains is real: 1-2
                      stacked runs in 10 are 6-13% slower on their own clocks, and the 64-core
-                     stacked spread splits in two groups 2% apart. Blocks P0.10 check 5 and
-                     the load-sweep rerun.
+                     stacked spread splits in two groups 2% apart. Host load moves results:
+                     with CPUs 96-111 loaded, stacked 64-core global.time -2.3%, ddr5x8 +0.7%
+                     (3 runs a side). Waits on the owner: quiet-host rule, or test a smaller
+                     barrier quantum. Blocks P0.10 check 5 and the load-sweep rerun.
           P0.12 open A core can stall a whole 64-core window on cache hits that take
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
                      old load sweep (slowest core 0.85 of the median or more).
@@ -152,6 +154,8 @@ DETOURS TAKEN
                 8-core job held.
     2026-12-15  The rebuilt 64-core spread's stacked runs fall in two groups 2% apart, the
                 faster group partly on a busy host: P0.11, reports/010.
+    2026-12-15  Host CPU load changes simulated results: 64-core stacked global.time -2.3%
+                with CPUs 96-111 loaded: P0.11, reports/010.
     2026-12-14  Mix windows end when every copy has run once (last-restart), not at the asked
                 count: the 8-copy reference job measures 0.5-0.9M instructions; the 64-agent
                 load-sweep readings compare 337M against 3200M windows. P0.10, reports/009.
