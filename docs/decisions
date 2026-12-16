@@ -28,3 +28,8 @@ names.
                 No separate el8 copy.
     2026-12-14  A mix ends by its instruction count: copies restart for as long as the measured
                 window lasts (reports/009), not when every copy has finished once.
+    2026-12-16  Runs move to rsgvm20: rsgvm19 died out of memory. Each run starts inside a
+                memory-capped systemd user scope.
+    2026-12-16  Exact repeatability is not required. Every reference job is judged against a
+                spread of runs; run-to-run variation (reports/010) is measured and accepted,
+                not removed.

@@ -1,11 +1,13 @@
 Shared machine
 ==============
-The study runs on rsgvm19 (Rocky 8, glibc 2.28). Other people and agents use it.
+The study runs on rsgvm20 (Ubuntu 24.04, 240 CPUs on 2 NUMA nodes, 503 GB) since 2026-12-16,
+when rsgvm19 (Rocky 8) died out of memory. Other people and agents use it; their jobs are not
+pinned and run on every CPU, so host load is never zero (reports/010: load moves results).
 
 CORES
 
 The core budget is 16 host cores for sweeps plus 3 spare (owner, 2026-12-09). Pin sweeps to
-CPUs 96-111 with taskset. An 8-core simulation uses 3-6 host cores; bound --parallel by that.
+CPUs 128-143 with taskset (rsgvm19 used 96-111; study/refset/run.sh takes CPUS). An 8-core simulation uses 3-6 host cores; bound --parallel by that.
 Ask the owner before going over the budget. The owner can ask for a pause at any time: SIGSTOP the
 runner's and each run-sniper's process group, SIGCONT to resume.
 
@@ -23,7 +25,13 @@ shell included. Kill only the pids you started, every pid of a run included.
 
 MEMORY AND DISK
 
-Run `free -g` before a heavy job. Run directories go under /dev/shm while running (the sweep's
+Run `free -g` before a heavy job. Every run starts inside a memory-capped systemd user scope, so
+a runaway job is killed alone, not the machine:
+
+    systemd-run --user --scope --unit=m3d-<name> -p MemoryMax=16G -p MemorySwapMax=0 <command>
+
+Files under /dev/shm count against the cap. Measured on rsgvm20: the whole reference set, one job
+at a time, peaked at 2.9 GB. Run directories go under /dev/shm while running (the sweep's
 --local-dir) and are copied to the sweep root on NFS when they finish.
 
 LONG RUNS
@@ -36,5 +44,6 @@ Record its pid. `nohup` alone dies with the session.
 
 OTHER HOSTS
 
-The build is made on rsgvm19. Whether it runs on rsgvm20 (Ubuntu) is not checked. Never accept
-rsgvm20's SSH host key without asking the owner.
+The el8 build made on rsgvm19 (commit 5cb24ce) runs on rsgvm20: the reference set's 64-core jobs
+pass, the single-core jobs move 0.03% or less (study/refset/runs/r20a). Never accept rsgvm20's SSH
+host key without asking the owner.

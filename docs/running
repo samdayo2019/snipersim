@@ -56,17 +56,21 @@ study/refset/ holds six short jobs rerun after every change:
 The 8-core job runs under --sim-end=roi-restart, one pass warmup and two passes measured
 (reports/009); until its saved/ and spread/ exist (P0.10 check 5) refcheck.py marks it NO SAVED
 RUN. The single-core jobs use the iso-area setup, the multi-core jobs the load sweep's. They run
-one at a time on CPUs 96-111, about 26 minutes in all:
+one at a time on the host's CPUs (docs/machine; CPUS=128-143 on rsgvm20), about 26 minutes in all
+on a quiet host:
 
     study/refset/run.sh run <name>              jobs under study/refset/runs/<name>/
     study/refset/refcheck.py <name>...          compare with saved/; exit 1 on a mark
 
-refcheck.py reads every roi-begin to roi-end statistic and refuses an aborted run. A single-core
-job matches saved/ exactly. A multi-core job is checked on 14 headline statistics, each summed
-over cores (refcheck.py HEADLINE): each lies within a 99.9% prediction interval of the spread
-runs' mean (spread/: mean and sd over 10 or 11 runs on one commit). Per-core and rare statistics
+refcheck.py reads every roi-begin to roi-end statistic and refuses an aborted run. Every job is
+checked on 14 headline statistics, each summed over cores (refcheck.py HEADLINE; a single-core
+job on the 11 it has, without the mesh): each lies within a 99.9% prediction interval of the
+spread runs' mean (spread/: mean and sd over 10 or 11 runs on one commit). Single-core jobs
+matched exactly on rsgvm19 but not on rsgvm20, and exact repeats are not required (owner,
+2026-12-16); each single-core run is checked on its own, a multi-core job by its runs' mean. Per-core and rare statistics
 move between identical runs and are printed, not checked. The check cannot see a change smaller
-than about 4.7% (stacked) or 1.4% (ddr5x8) in 64-core global.time; give it 3 runs of the changed
+than about 4.7% (stacked) or 1.4% (ddr5x8) in 64-core global.time, or 0.09% (stacked) or 0.14%
+(DDR5) in single-core global.time; give it 3 runs of the changed
 code (`refcheck.py a b c`) to narrow that. `refcheck.py --save <name>` and `--spread <names>`
 re-make saved/ and spread/ after a change meant to move results; spread-runs.sh makes the extra
 runs (about 2 hours).

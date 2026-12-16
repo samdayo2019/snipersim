@@ -5,6 +5,18 @@ few plain sentences indented under it: what changed, why, and what it was measur
 recording something tried and reverted is the most useful kind. No tables of results; name the run
 directory that holds them. Pending work is reports/.
 
+2026-12-16  RSGVM20 AND THE SINGLE-CORE SPREAD
+
+    rsgvm19 died out of memory; runs move to rsgvm20 (owner), each inside a systemd user scope
+    capped at 16 GB (docs/machine). The rsgvm19 build of 5cb24ce runs there. Its reference set
+    (runs/r20a, peak 2.9 GB) passes on the 64-core jobs, but the single-core jobs no longer
+    match exactly (DDR5 +0.03%, 316 statistics moved). The owner does not need exact repeats, so
+    single-core jobs are now judged like multi-core ones, on the 11 headline statistics they have,
+    each run on its own against a spread of 10 rsgvm20 runs (runs/s2001-s2010); saved/ for them
+    rewritten from r20a. rsgvm19's p011 passes the new spread too. refcheck.py --spread now checks
+    every job's run count before writing anything (second-model review). run.sh takes CPUS and
+    exits 0 under PART=traces.
+
 2026-12-15  ROI START CLOCK
 
     global.time counted up to one fast-forward interval (100 us) of barrier lag at roi-begin: the
