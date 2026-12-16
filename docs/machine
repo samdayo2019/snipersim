@@ -44,6 +44,7 @@ Record its pid. `nohup` alone dies with the session.
 
 OTHER HOSTS
 
-The el8 build made on rsgvm19 (commit 5cb24ce) runs on rsgvm20: the reference set's 64-core jobs
-pass, the single-core jobs move 0.03% or less (study/refset/runs/r20a). Never accept rsgvm20's SSH
+The build is made on rsgvm20 (docs/running BUILD). The el8 build made on rsgvm19 (commit
+5cb24ce) also ran there: the 64-core jobs passed, the single-core jobs moved 0.03% or less
+(study/refset/runs/r20a). Never accept rsgvm20's SSH
 host key without asking the owner.

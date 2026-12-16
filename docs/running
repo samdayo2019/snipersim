@@ -15,7 +15,13 @@ traces are in /nfs/pool0/sadayo24/sniper-workloads/agentic.
 
 BUILD
 
-On rsgvm19, in this tree:
+On rsgvm20 (Ubuntu 24.04, system gcc 13 and Python 3.12), in this tree, without el8/env.sh:
+
+    D=/nfs/pool0/sadayo24/sniper-deps/root/usr
+    CPATH=$D/include LIBRARY_PATH=$D/lib/x86_64-linux-gnu taskset -c 128-143 make -j16
+
+A clean build takes about 90 s. Its binary passes the reference set (runs/r20b, commit c3c1533).
+On rsgvm19 (Rocky 8), while it was up:
 
     source /opt/rh/gcc-toolset-14/enable; source el8/env.sh
     CPATH=/nfs/pool0/sadayo24/sniper-deps/el8/include \
