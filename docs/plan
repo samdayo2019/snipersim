@@ -97,14 +97,20 @@ THE STEPS
                      single-core jobs on a spread too, and P0.10 check 5 is done.
           P0.12 open A core can stall a whole 64-core window on cache hits that take
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
-                     old load sweep (slowest core 0.85 of the median or more), nor in 5
-                     short (32M + 64M) runs on rsgvm20.
-          P0.14 open A roi-restart run can segfault in TraceManager::getTraceThread: likely
-                     m_threads grows (push_back on an app restart) while other threads scan
-                     it unlocked on every memory access. 1 of 21 8-copy runs on rsgvm20.
+                     old load sweep (slowest core 0.85 of the median or more), in 5 short
+                     (32M + 64M) runs on rsgvm20, nor in 2 full-size runs (slowest core 0.81
+                     and 0.85); the third full-size run crashed (P0.14). The stall was seen
+                     once, on 8b83a76, before the barrier-clock fix.
+          P0.14 open A roi-restart run can segfault in TraceManager::getTraceThread: an app
+                     restart grows m_threads while other cores scan it unlocked on every
+                     memory access. reports/012. Both crashes come at the append that grows
+                     the vector (9th of 8, 65th of 64). 1 of 21 8-copy runs, 1 of 3 full-size
+                     64-copy runs. Fix designed: look the thread up only with userspace
+                     MimicOS on; with the owner.
           P0.13 open Three single-agent traces simulate the main thread, not the selected
-                     one (meta.txt selected_thread); the window ends with the trace. Rerun them
-                     on the selected thread, or the owner drops them.
+                     one (meta.txt selected_thread); the window ends with the trace. Owner
+                     2026-12-17: rerun on the selected threads; 51 jobs running (old jobs kept
+                     in isoarea-100mm2/main-thread-P0.13).
 
  P1       The memory system's structure.
           P1.1 WAIT  A vault over each tile: one channel a tile at 16, 32, 64 cores; 18 jobs on

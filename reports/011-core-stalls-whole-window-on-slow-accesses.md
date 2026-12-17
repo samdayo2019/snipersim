@@ -54,3 +54,10 @@ known case. Run 5 left the ROI but has sim.stats.sqlite3 and no sim.stats or sim
 job.json says ok (after_roi_exit 'stopped'): --stop-after-roi stopped Sniper before it wrote
 its output (P0.3). An earlier set of 6 runs left out the load sweep's --post-config and ran
 with one controller; they show only that controller's tile as a hotspot and are not evidence.
+
+Full-size runs on rsgvm20 (2026-12-16/17; build of c3c1533 with the P0.3 sweep code; scratch c3/,
+not kept): check 3's job (64-core stacked, roi-restart, 330M + 660M, the load sweep's memory
+path), 3 runs at once on CPUs 128-143. c1 and c3 ok: windows 659.9M of 660M, slowest core 0.81
+(c1, core 56) and 0.85 (c3, core 42) of the median. c2 segfaulted in warmup at its first app
+restart (P0.14, reports/012). The whole-window stall did not recur in 7 runs on today's code; it
+was seen once, on 8b83a76, before the barrier-clock fix (docs/changelog ROI START CLOCK).
