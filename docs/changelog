@@ -5,6 +5,14 @@ few plain sentences indented under it: what changed, why, and what it was measur
 recording something tried and reverted is the most useful kind. No tables of results; name the run
 directory that holds them. Pending work is reports/.
 
+2026-12-16  8-CORE REFERENCE JOB
+
+    The 8-core reference job (codex_n08_ref, roi-restart, 41M + 82M) gets its saved run (n2001)
+    and spread (n2001-n2010), run on rsgvm20 with the rsgvm20 build of c3c1533, 3 at a time on
+    CPUs 128-143. All 20 runs ok. global.time sd: ddr5x8 1.13%, stacked 6.15% (two runs of ten
+    12% and 18% slower, the pattern of reports/010), so the check misses a change under 5.7% and
+    31% there. P0.10 check 5 done.
+
 2026-12-16  RSGVM20 AND THE SINGLE-CORE SPREAD
 
     rsgvm19 died out of memory; runs move to rsgvm20 (owner), each inside a systemd user scope

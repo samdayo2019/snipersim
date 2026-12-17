@@ -76,11 +76,11 @@ THE STEPS
                      fast-forward interval at 100 ns.
           P0.10 IN PROGRESS A mix's window ends when every copy has run once, not at its
                      count. reports/009. --sim-end=roi-restart committed; checks 1, 2 (window
-                     bound waived to 0.1%, owner 2026-12-14) and 4 pass. Running: check 5 (the
-                     8-core reference job's saved run and spread, 10 runs), then check 3 (two
-                     64-core runs, 330M + 660M). Blocks the load-sweep readings. Check 5's
-                     runs are done; saved/ and spread/ wait on P0.11. Check 3 FAILS: the
-                     ddr5x8 run passes; in the stacked run core 0 ran 7,709 of 660M (P0.12).
+                     bound waived to 0.1%, owner 2026-12-14), 4 and 5 pass: the 8-core
+                     reference job's saved run and spread are on rsgvm20 (stacked sd 6.2%,
+                     two runs in ten 12-18% slow). Check 3 FAILS: the ddr5x8 run passes; in
+                     the stacked run core 0 ran 7,709 of 660M (P0.12). Blocks the load-sweep
+                     readings.
           P0.11 open Under roi-restart the 8-core job's global.time varies 7-10% sd run to
                      run while its memory traffic repeats to 0.6%. reports/010. Mostly the
                      barrier lagging the cores by up to 100 us at roi-begin (fast-forward
@@ -93,7 +93,7 @@ THE STEPS
                      with CPUs 96-111 loaded, stacked 64-core global.time -2.3%, ddr5x8 +0.7%
                      (3 runs a side). Owner 2026-12-16: exact repeats are not needed; the
                      variation is measured and accepted. The reference set now judges
-                     single-core jobs on a spread too. Left: P0.10 check 5 on rsgvm20.
+                     single-core jobs on a spread too, and P0.10 check 5 is done.
           P0.12 open A core can stall a whole 64-core window on cache hits that take
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
                      old load sweep (slowest core 0.85 of the median or more).

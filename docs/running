@@ -60,8 +60,8 @@ study/refset/ holds six short jobs rerun after every change:
     codex_sandbox, 64 cores, 32M + 32M          ddr5x8; tsv_16384k_ea9b4d7e_h_tree_bottom
 
 The 8-core job runs under --sim-end=roi-restart, one pass warmup and two passes measured
-(reports/009); until its saved/ and spread/ exist (P0.10 check 5) refcheck.py marks it NO SAVED
-RUN. The single-core jobs use the iso-area setup, the multi-core jobs the load sweep's. They run
+(reports/009). Its saved run and spread come from rsgvm20 (runs/n2001-n2010, 3 at a time on CPUs
+128-143). The single-core jobs use the iso-area setup, the multi-core jobs the load sweep's. They run
 one at a time on the host's CPUs (docs/machine; CPUS=128-143 on rsgvm20), about 26 minutes in all
 on a quiet host:
 
@@ -76,7 +76,7 @@ matched exactly on rsgvm19 but not on rsgvm20, and exact repeats are not require
 2026-12-16); each single-core run is checked on its own, a multi-core job by its runs' mean. Per-core and rare statistics
 move between identical runs and are printed, not checked. The check cannot see a change smaller
 than about 4.7% (stacked) or 1.4% (ddr5x8) in 64-core global.time, or 0.09% (stacked) or 0.14%
-(DDR5) in single-core global.time; give it 3 runs of the changed
+(DDR5) in single-core global.time, or 31% (stacked) or 5.7% (ddr5x8) in the 8-core job's; give it 3 runs of the changed
 code (`refcheck.py a b c`) to narrow that. `refcheck.py --save <name>` and `--spread <names>`
 re-make saved/ and spread/ after a change meant to move results; spread-runs.sh makes the extra
 runs (about 2 hours).
