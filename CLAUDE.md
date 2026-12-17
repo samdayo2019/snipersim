@@ -15,7 +15,7 @@ the step in progress and every detour, is `docs/plan`.
   check the log too.
 - Every run is pinned with taskset and sets `general/num_host_cores` (docs/machine PINNING). Stay inside
   the core budget in docs/machine.
-- One tree: this repository, built on rsgvm19 (docs/running BUILD). No copies of it elsewhere.
+- One tree: this repository, built on rsgvm20 (docs/running BUILD). No copies of it elsewhere.
   Every run uses a binary built from a commit.
 - Every detour is written into docs/plan the moment it is found (owner, 2026-12-14).
 - Checks are never weakened. A waiver is stated every time it is used.

@@ -11,7 +11,7 @@ bug to fix.
     docs/plan            the steps of the study, the one in progress, and the detours taken.
     docs/decisions       settled calls. Never reopen one.
     docs/rationale       why each settled call was made: reasons, rejected options, evidence.
-    docs/machine         working on rsgvm19, a machine others share
+    docs/machine         working on rsgvm20, a machine others share
     docs/running         the build, the sweeps, the reference set, and where results live
     docs/changelog       append-only history of the study: what changed and why
 
