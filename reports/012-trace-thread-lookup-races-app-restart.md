@@ -15,8 +15,9 @@ Where. common/core/memory_subsystem/parametric_dram_directory_msi/memory_manager
         skip_translation = true;
     }
 
-The lookup's result is used only when userspace MimicOS is on. Every study run has
-`enable_userspace_mimicos = "false"` (sim.cfg [mimicos] block, e.g. scratch c3/root/c1).
+The lookup's result is used only when userspace MimicOS is on. mimicos.cc:54 reads
+general/enable_userspace_mimicos once at start; every study run has it "false" (sim.cfg
+[general] block, e.g. scratch c3/root/c1).
 
 Evidence. Both crashes come at the first append that grows the vector, when the old buffer is
 freed (libstdc++ doubles: 8 -> 16, 64 -> 128).
@@ -67,3 +68,12 @@ Not fixed, and outside the study's configuration:
   that carry a data buffer: magic_server.cc string reads, syscall and pthread emulation; trace
   accesses pass NULL), and SIM_CMD_CONTEXT_SWITCH (magic_server.cc:202, userspace MimicOS only).
   These are rare in our runs; none appears in a crash.
+- TraceManager::endApplication (trace_manager.cc:362) iterates m_threads while signalDone, called
+  inside the loop, can restart an app and append to it. It runs only for apps with more than one
+  thread; ours have one.
+
+Second-model review (2026-12-17): agrees on the cause (use after free of the vector's old buffer
+on a growing push_back), that the change removes the per-access reader with userspace MimicOS off,
+and that it changes no simulated value. It asked to confirm the config key (done above). A full
+fix for the userspace-on path would keep a TraceThread pointer per thread, set once in newThread,
+so the hot path never scans m_threads; not needed for the study.
