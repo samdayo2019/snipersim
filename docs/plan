@@ -98,6 +98,9 @@ THE STEPS
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
                      old load sweep (slowest core 0.85 of the median or more), nor in 5
                      short (32M + 64M) runs on rsgvm20.
+          P0.13 open Three single-agent traces simulate the main thread, not the selected
+                     one (meta.txt selected_thread); the window ends with the trace. Rerun them
+                     on the selected thread, or the owner drops them.
 
  P1       The memory system's structure.
           P1.1 WAIT  A vault over each tile: one channel a tile at 16, 32, 64 cores; 18 jobs on
@@ -143,6 +146,11 @@ DETOURS TAKEN
 
     Dates are the day the detour was found or, for the three 2026-12-14 lines, written down.
 
+    2026-12-16  Three single-agent traces (ag_rustc_semver, ag_u_go_vet_small,
+                ag_u_uv_tool_run) simulate the main thread's .sift (5-21M instructions), not
+                the thread selected at recording (30-477M); their windows end when that short
+                trace does. Every design ran the same thread, so comparisons stay like for
+                like, but the workload is not the one intended. P0.13.
     2026-12-16  A short 64-core run left the ROI, wrote no sim.stats, and was marked ok:
                 --stop-after-roi stops Sniper before it writes its output. P0.3,
                 reports/011.
