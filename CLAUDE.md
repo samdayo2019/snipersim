@@ -9,8 +9,10 @@ the step in progress and every detour, is `docs/plan`.
   datasheet; CPU numbers come from a Sniper config file. A missing number: stop and ask.
 - Compare only like for like. Two runs compared differ in the one thing under study (same L3,
   mesh, controllers, refresh, instruction count), or the difference is stated beside the number.
-- A result is read only from a run that reached the end of its ROI and wrote `sim.stats`.
-  run-sniper exits 0 after some crashes (reports/003); check `sim.out` and the log.
+- A result is read only from a run whose job.json is ok: the roi-end snapshot is in its stats
+  database, its log has the `[SNIPER] Simulated` line and no abort before the ROI end
+  (tools/memory3d_sweep.py verdict, owner 2026-12-17). run-sniper exits 0 after some crashes;
+  check the log too.
 - Every run is pinned with taskset and sets `general/num_host_cores` (docs/machine PINNING). Stay inside
   the core budget in docs/machine.
 - One tree: this repository, built on rsgvm19 (docs/running BUILD). No copies of it elsewhere.

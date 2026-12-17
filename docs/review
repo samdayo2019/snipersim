@@ -39,7 +39,7 @@ A partial run says nothing. A sweep's early rows are the short jobs.
 A measure that is not validated is not a result. Review the code that computes a number before
 announcing what it shows.
 
-run-sniper can exit 0 after an abort; job.json then says ok (reports/003). Check sim.out.
+run-sniper can exit 0 after an abort; the sweep then marks the job aborted (docs/changelog RUN STATUS).
 
 A latency read from sim.stats can include time before the ROI (reports/004).
 

@@ -62,7 +62,8 @@ THE STEPS
           P0.1 DONE  Host-core autodetect counted only CPUs 0-83; now CPU_COUNT of the mask
                      (docs/changelog HOST CORES).
           P0.2 open  Negative elapsed time with refresh on. reports/002.
-          P0.3 open  The sweep marks an aborted run ok. reports/003.
+          P0.3 DONE  The sweep marks a run ok only with a complete roi-end snapshot and no abort
+                     before the ROI end (docs/changelog RUN STATUS).
           P0.4 open  DRAM latency includes time before the ROI. reports/004.
           P0.5 open  A latency breakdown of each miss (L2, NoC, L3, controller, DRAM) via
                      ShmemPerf; attributes the 23 ns mesh delay.
@@ -98,6 +99,9 @@ THE STEPS
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
                      old load sweep (slowest core 0.85 of the median or more), nor in 5
                      short (32M + 64M) runs on rsgvm20.
+          P0.14 open A roi-restart run can segfault in TraceManager::getTraceThread: likely
+                     m_threads grows (push_back on an app restart) while other threads scan
+                     it unlocked on every memory access. 1 of 21 8-copy runs on rsgvm20.
           P0.13 open Three single-agent traces simulate the main thread, not the selected
                      one (meta.txt selected_thread); the window ends with the trace. Rerun them
                      on the selected thread, or the owner drops them.
@@ -146,6 +150,10 @@ DETOURS TAKEN
 
     Dates are the day the detour was found or, for the three 2026-12-14 lines, written down.
 
+    2026-12-17  An 8-copy reference run (ddr5x8, roi-restart) segfaulted before its ROI in
+                TraceManager::getTraceThread (trace_manager.cc:562): likely the unlocked
+                m_threads vector growing on an app restart while other threads scan it.
+                P0.14.
     2026-12-16  Three single-agent traces (ag_rustc_semver, ag_u_go_vet_small,
                 ag_u_uv_tool_run) simulate the main thread's .sift (5-21M instructions), not
                 the thread selected at recording (30-477M); their windows end when that short

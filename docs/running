@@ -83,8 +83,14 @@ runs (about 2 hours).
 
 A RESULT
 
-A run is a result when its job.json is ok, sim.out holds the ROI end, and sim.stats exists. A
-speedup compares two runs with the same CPU config (--cpu-config and --post-config).
+A run is a result when its job.json is ok. The sweep marks it ok only when the roi-end snapshot
+is in sim.stats.sqlite3, the log has "[SNIPER] Simulated" (written after the snapshot; "Leaving
+ROI" comes before it) and no abort before the ROI end (memory3d_sweep.py verdict;
+docs/changelog RUN STATUS).
+sim.out is not required: --stop-after-roi often stops Sniper before run-sniper writes it.
+job.json records window_asked and window_measured for roi-icount runs; collect prints a window
+more than 0.1% short. A speedup compares two runs with the same CPU config (--cpu-config and
+--post-config). tools/memory3d_sweep_test.py checks verdict on made-up runs.
 
 REPEATING A RUN
 

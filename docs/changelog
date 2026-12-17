@@ -5,6 +5,26 @@ few plain sentences indented under it: what changed, why, and what it was measur
 recording something tried and reverted is the most useful kind. No tables of results; name the run
 directory that holds them. Pending work is reports/.
 
+2026-12-17  RUN STATUS
+
+    The sweep marked a crashed trace or mix run ok (reports/003), and --stop-after-roi stopped
+    Sniper on "Leaving ROI", which Sniper logs before it writes the roi-end snapshot (a kill
+    there can leave a partial snapshot that reads as zeros). memory3d_sweep.py verdict() now
+    decides every status: ok needs the roi-end snapshot in the database, the "[SNIPER]
+    Simulated" line, and no abort before the ROI end (run-sniper's "Process killed" counts);
+    otherwise aborted (retried), sniper-failed or timeout. --stop-after-roi waits for
+    "Simulated". job.json records window_asked and window_measured; collect prints a window more
+    than 0.1% short. refcheck.py uses the sweep's ABORT. tools/memory3d_sweep_test.py checks
+    verdict on 10 made-up runs and fails when the Simulated or abort check is removed.
+    Re-deciding all 655 jobs under study/ changes one: the superseded old-L3 mix8_long baseline
+    becomes aborted. CLAUDE.md's result rule follows (owner, 2026-12-17). Reference set r20c:
+    64-core jobs and the 8-copy stacked job pass; the 8-copy ddr5x8 job segfaulted before its
+    ROI (P0.14, not this change); the single-core jobs moved (DDR5 global.time -0.16%, -5.8
+    sd; stacked L1-D.store-misses-data -0.017% against a zero spread). WAIVER: the change does
+    not alter Sniper's command line or window, and three reruns on this code (v2001-v2003)
+    pass, DDR5 drifting -0.07% to -0.13% since the spread was made; the marks are host drift
+    the single-core spread does not hold.
+
 2026-12-16  8-CORE REFERENCE JOB
 
     The 8-core reference job (codex_n08_ref, roi-restart, 41M + 82M) gets its saved run (n2001)

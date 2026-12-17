@@ -27,6 +27,7 @@ import sys
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(D, '..', '..', 'tools'))
 import sniper_lib  # noqa: E402
+from memory3d_sweep import ABORT  # noqa: E402  what an aborted run leaves in its log
 
 # Every job is checked on these, each summed over cores; a single-core job on those it has (owner, 2026-12-14).
 HEADLINE = ['global.time', 'performance_model.instruction_count',
@@ -41,8 +42,6 @@ T999 = {8: 5.041, 9: 4.781, 10: 4.587, 11: 4.437, 12: 4.318, 13: 4.221, 14: 4.14
 
 # Host wall-clock and memory: they differ between identical runs.
 WALL = re.compile(r'walltime|ipstotal|ipscore|^vmem$')
-# What an aborted run leaves in its log (common/misc/log.cc writes *ERROR*).
-ABORT = re.compile(r'\*ERROR\*|Aborted|Segmentation fault|core dumped')
 
 
 class Refused(Exception):

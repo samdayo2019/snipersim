@@ -60,8 +60,10 @@ import hashlib
 import json
 import math
 import os
+import re
 import shlex
 import signal
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -412,7 +414,7 @@ def run_job(args, job):
 
 def wait_sniper(args, p, out):
   """Sniper's exit code, 'timeout', or with --stop-after-roi 'stopped' once the
-  measured window has ended (Sniper writes its stats before it says so)."""
+  measured window has ended and its roi-end snapshot is written (roi_complete)."""
   t0 = time.time()
   while True:
     try:
@@ -431,20 +433,19 @@ def conclude(args, job, info, rc):
   out = job['outdir']
   simdir = os.path.join(out, 'sniper')
   stats = os.path.join(simdir, 'simulation', 'sim.stats.sqlite3')
-  if rc != 0 and roi_complete(out):
-    # Sniper died after the measured window (e.g. its deadlock check while
-    # fast-forwarding to the program's end): the window's stats are complete.
-    info['after_roi_exit'] = rc
-    rc = 0
-    if job['workload']['roi'] in ('trace', 'mix') and not os.path.exists(stats):
-      # A trace with a corrupt tail crashes Sniper there (or --stop-after-roi
-      # stopped it), and run-sniper then leaves the stats unfiled: file them as
-      # it does after a clean exit.
-      os.makedirs(os.path.dirname(stats), exist_ok=True)
-      for f in glob.glob(os.path.join(simdir, 'sim.*')):
-        os.rename(f, os.path.join(os.path.dirname(stats), os.path.basename(f)))
-  if rc != 0 or not os.path.exists(stats):
-    info['status'] = 'timeout' if rc == 'timeout' else 'sniper-failed'
+  with open(os.path.join(out, 'sniper.log'), errors='replace') as fp:
+    log = fp.read()
+  unfiled = os.path.join(simdir, 'sim.stats.sqlite3')
+  if (job['workload']['roi'] in ('trace', 'mix') and not os.path.exists(stats)
+      and verdict(log, unfiled, rc)['status'] == 'ok'):
+    # A trace with a corrupt tail crashes Sniper there (or --stop-after-roi
+    # stopped it), and run-sniper then leaves the stats unfiled: file them as
+    # it does after a clean exit.
+    os.makedirs(os.path.dirname(stats), exist_ok=True)
+    for f in glob.glob(os.path.join(simdir, 'sim.*')):
+      os.rename(f, os.path.join(os.path.dirname(stats), os.path.basename(f)))
+  info.update(verdict(log, stats, rc))
+  if info['status'] != 'ok':
     return finish(out, info)
   if job['kind'] == 'memory3d':
     res = subprocess.run([sys.executable, BRIDGE, 'energy', simdir, '--json',
@@ -453,14 +454,74 @@ def conclude(args, job, info, rc):
     if res.returncode != 0:
       info.update(status='energy-failed', output=res.stderr[-2000:])
       return finish(out, info)
-  info['status'] = 'ok'
   return finish(out, info)
+
+
+# What an aborted run leaves in its log: Sniper's LOG_PRINT_ERROR (common/misc/log.cc) and
+# run-sniper's report of the signal that killed Sniper.
+ABORT = re.compile(r'\*ERROR\*|Aborted|Segmentation fault|core dumped|\[SNIPER\] ERROR: Process killed')
+LEAVE = '[SNIPER] Leaving ROI'
+# Logged after the roi-end snapshot is written; "Leaving ROI" comes before it (magic_server.cc).
+SIMULATED = '[SNIPER] Simulated'
+ASKED = re.compile(r'\[ROI-ICOUNT\] Detailed region of (\d+) instructions')
+
+
+def roi_ended(log):
+  """The measured window ended and its roi-end snapshot is written."""
+  leave = log.find(LEAVE)
+  return leave >= 0 and log.find(SIMULATED, leave) >= 0
+
+
+def roi_window(db):
+  """Instructions from roi-begin to roi-end, summed over cores, or None when the
+  database is missing, unreadable or has no roi-end. Sniper writes only non-zero
+  values (common/misc/stats.cc), so a missing value is 0."""
+  if not os.path.exists(db):
+    return None
+  try:
+    con = sqlite3.connect('file:%s?mode=ro' % db, uri=True)
+    try:
+      pre = dict(con.execute('SELECT prefixname, prefixid FROM prefixes'))
+      if 'roi-end' not in pre:
+        return None
+      (name,) = con.execute("SELECT nameid FROM names WHERE objectname = 'performance_model'"
+                            " AND metricname = 'instruction_count'").fetchone() or (None,)
+      count = lambda p: con.execute('SELECT COALESCE(SUM(value), 0) FROM `values`'
+                                    ' WHERE prefixid = ? AND nameid = ?', (pre[p], name)).fetchone()[0]
+      return count('roi-end') - (count('roi-begin') if 'roi-begin' in pre else 0)
+    finally:
+      con.close()
+  except sqlite3.DatabaseError:
+    return None
+
+
+def verdict(log, db, rc):
+  """Status of a finished Sniper run and what job.json records about it (docs/changelog RUN STATUS):
+  ok when the roi-end snapshot is written and in the database and no abort came before
+  the ROI end. Otherwise timeout, sniper-failed (non-zero exit), or aborted (exit 0 or
+  stopped by the sweep). A shorter window than asked is recorded, not failed."""
+  window = roi_window(db) if roi_ended(log) else None
+  abort = ABORT.search(log)
+  leave = log.find(LEAVE)
+  if window is not None and not (abort and abort.start() < leave):
+    out = dict(status='ok')
+    if rc != 0:
+      out['after_roi_exit'] = rc             # e.g. Sniper's deadlock check after the window
+    if abort:
+      out['after_roi_fault'] = abort.group(0)
+    asked = ASKED.search(log)
+    if asked:
+      out.update(window_asked=int(asked.group(1)), window_measured=window)
+    return out
+  if rc == 'timeout':
+    return dict(status='timeout')
+  return dict(status='aborted' if rc in (0, 'stopped') else 'sniper-failed')
 
 
 def roi_complete(out):
   try:
     with open(os.path.join(out, 'sniper.log'), errors='replace') as fp:
-      return any(line.startswith('[SNIPER] Leaving ROI') for line in fp)
+      return roi_ended(fp.read())
   except OSError:
     return False
 
@@ -517,7 +578,7 @@ def cmd_run(args):
         info = run_job(args, job)
       except Exception:                        # never let one job take a worker down
         info = finish(job['outdir'], dict(status='runner-error', error=traceback.format_exc()[-2000:]))
-      if info['status'] not in ('sniper-failed', 'runner-error'):
+      if info['status'] not in ('sniper-failed', 'aborted', 'runner-error'):
         break
     if attempt:
       info['attempts'] = attempt + 1
@@ -572,7 +633,11 @@ def cmd_collect(args):
     key = dict(sweep=j.get('sweep'), variant=j.get('variant'), design=j.get('design'),
                placement=j['placement'], workload=j['workload']['name'])
     with open(os.path.join(j['outdir'], 'job.json')) as fp:
-      status = json.load(fp)['status']
+      info = json.load(fp)
+    status = info['status']
+    asked, got = info.get('window_asked'), info.get('window_measured')
+    if asked and got < 0.999 * asked:        # beyond the 0.1% bound (owner, 2026-12-14)
+      print('short window: %.1fM of %.1fM %s' % (got / 1e6, asked / 1e6, os.path.relpath(j['outdir'], args.root)))
     if status == 'does-not-fit':
       rows.append(dict(key, status=status))
       continue

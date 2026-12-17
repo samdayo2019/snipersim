@@ -33,3 +33,8 @@ names.
     2026-12-16  Exact repeatability is not required. Every reference job is judged against a
                 spread of runs; run-to-run variation (reports/010) is measured and accepted,
                 not removed.
+    2026-12-17  A result is a run the sweep marks ok: roi-end snapshot in the stats database, the
+                "[SNIPER] Simulated" line logged, no abort before the ROI end (docs/changelog RUN STATUS).
+                sim.out is not required. CLAUDE.md's hard rule says so.
+    2026-12-17  The three single-agent traces that ran their main thread are rerun on the
+                thread selected at recording (P0.13).
