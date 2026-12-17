@@ -105,8 +105,9 @@ THE STEPS
                      restart grows m_threads while other cores scan it unlocked on every
                      memory access. reports/012. Both crashes come at the append that grows
                      the vector (9th of 8, 65th of 64). 1 of 21 8-copy runs, 1 of 3 full-size
-                     64-copy runs. Fix designed: look the thread up only with userspace
-                     MimicOS on; with the owner.
+                     64-copy runs. Fix: look the thread up only with userspace MimicOS on;
+                     second-model review agrees; owner 2026-12-17: build it. Built after the
+                     P0.13 reruns end, since a rebuild replaces lib/sniper under them.
           P0.13 open Three single-agent traces simulate the main thread, not the selected
                      one (meta.txt selected_thread); the window ends with the trace. Owner
                      2026-12-17: rerun on the selected threads; 51 jobs running (old jobs kept
