@@ -43,3 +43,14 @@ reports/010.
 Fix. Not designed. First: find the access that takes 0.24 ms (log the request time against the
 core's time in the queue model), and check the old load-sweep jobs for a core below half the
 median.
+
+Short repro on rsgvm20 (2026-12-16; rsgvm20 build of c3c1533; scratch rr/, not kept): the
+64-core stacked job under roi-restart at 32M + 64M with the load sweep's memory path (8
+controllers), queue_model_basic.cc logging on, 6 runs one at a time on CPUs 128-143. Five wrote
+sim.stats: windows 63.7M-64.0M, slowest core 0.95-0.97 of the median, worst core's mean access
+1.8e8-2.0e8 fs (check 3's core 0: 2.4e11), traffic on all 8 controller tiles, no queue delay
+over 10 us logged. The stall does not appear in short windows; check 3's 330M + 660M is the only
+known case. Run 5 left the ROI but has sim.stats.sqlite3 and no sim.stats or sim.out, and its
+job.json says ok (after_roi_exit 'stopped'): --stop-after-roi stopped Sniper before it wrote
+its output (P0.3). An earlier set of 6 runs left out the load sweep's --post-config and ran
+with one controller; they show only that controller's tile as a hotspot and are not evidence.

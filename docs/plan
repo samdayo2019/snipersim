@@ -96,7 +96,8 @@ THE STEPS
                      single-core jobs on a spread too, and P0.10 check 5 is done.
           P0.12 open A core can stall a whole 64-core window on cache hits that take
                      0.24 ms each (stacked design, roi-restart). reports/011. Not seen in the
-                     old load sweep (slowest core 0.85 of the median or more).
+                     old load sweep (slowest core 0.85 of the median or more), nor in 5
+                     short (32M + 64M) runs on rsgvm20.
 
  P1       The memory system's structure.
           P1.1 WAIT  A vault over each tile: one channel a tile at 16, 32, 64 cores; 18 jobs on
@@ -142,6 +143,9 @@ DETOURS TAKEN
 
     Dates are the day the detour was found or, for the three 2026-12-14 lines, written down.
 
+    2026-12-16  A short 64-core run left the ROI, wrote no sim.stats, and was marked ok:
+                --stop-after-roi stops Sniper before it writes its output. P0.3,
+                reports/011.
     2026-12-16  rsgvm19 died out of memory; runs move to rsgvm20 (owner), each inside a
                 memory-capped systemd scope. The build and reference set are checked there
                 first.
